@@ -1,0 +1,236 @@
+1. Ataques básicos
+¡!
+
+F — Golpe de exclamación
+Edgar ejecuta un jab rápido. Al impactar aparece un signo de exclamación amarillo en pixel art sobre el enemigo.
+Daño: 5%
+
+
+
+.
+
+G — Punto final
+Edgar ejecuta un potente cross acompañado de un punto negro rodeado de energía morada. Genera un pequeño retroceso.
+Daño: 5%
+
+
+
+¿?
+
+V — Patada interrogativa
+Edgar realiza una patada circular mientras aparece un signo de interrogación que sigue la trayectoria de su pierna.
+Daño: 5%
+
+
+2. Habilidades especiales
+R + T — Bombardeo silábico
+Concepto visual de los proyectiles silábicos.
+Edgar abre un libro y extrae la palabra LENGUAJE, separándola en tres sílabas luminosas que salen disparadas hacia el enemigo.
+
+Guion de animación:
+1. Edgar abre su libro con una mano.
+2. Grita: «¡Aprende a separar las sílabas!».
+3. Aparecen las sílabas LEN — GUA — JE.
+4. Cada sílaba sale disparada con un color neón diferente.
+5. El último proyectil provoca un pequeño retroceso.
+6. El libro se cierra automáticamente.
+Propiedad	Valor
+Daño máximo acumulado	10%
+Recarga	8 segundos
+Proyectiles	3
+Alcance	Largo
+Tipo	Ataque a distancia
+
+Las palabras pueden variar aleatoriamente, utilizando otras como LI-TE-RA-TU-RA, PO-E-SÍ-A o NA-RRA-CIÓN, sin modificar el daño total.
+Q + E — Torbellino literario
+Remolino de letras, páginas y signos de puntuación.
+Edgar levanta su libro y genera un tornado compuesto por páginas, letras, tildes y signos de puntuación que atrapa momentáneamente al enemigo.
+
+Guion de animación:
+1. Edgar levanta el libro por encima de su cabeza.
+2. Las páginas comienzan a moverse rápidamente.
+3. Grita: «¡El poder de la literatura!».
+4. Se forma un tornado morado y celeste.
+5. El tornado avanza hacia el rival, golpeándolo consecutivamente.
+6. El enemigo es expulsado hacia atrás y las letras desaparecen.
+Propiedad	Valor
+Daño máximo acumulado	10%
+Recarga	10 segundos
+Impactos	5 de 2%
+Tipo	Ataque de área
+Efecto	Retroceso y elevación
+
+3. Ataque especial — H
+
+
+
+
+
+
+
+
+
+
+ATAQUE ESPECIALLA BIBLIOTECA FURIOSA
+Edgar invoca cinco libros de diferentes géneros literarios y los lanza sucesivamente contra el enemigo.
+
+
+Cada libro representa un género o tipo de obra literaria diferente.
+Libro	Color del efecto	Daño
+Poesía	Rosa neón	3%
+Novela	Azul eléctrico	3%
+Cuento	Verde fluorescente	3%
+Obra dramática	Rojo intenso	3%
+Epopeya	Amarillo brillante	3%
+Total		15%
+
+Guion de animación:
+
+Edgar chasquea los dedos y aparecen cinco libros flotando a su alrededor.
+
+— «¡Lectura obligatoria!».
+
+Los libros comienzan a girar y salen disparados uno por uno. Cada impacto genera partículas de papel, letras y tinta. El último libro provoca un retroceso mayor.
+
+Recarga: 18 segundos.
+4. Ultimate — J
+ATAQUE DEFINITIVOEL APOCALIPSIS LITERARIO
+Concepto visual de la invocación del libro definitivo.
+Edgar invoca un gigantesco libro mágico que contiene el poder de todas las palabras. Durante unos segundos, el escenario se convierte en una dimensión literaria llena de páginas flotantes, letras gigantes y energía morada.
+1. 0:00 — Activación
+   
+   La pantalla se oscurece y la cámara enfoca a Edgar. Su libro comienza a emitir energía.
+2. 0:01 — Invocación
+   
+   Edgar levanta ambas manos y aparece un gigantesco libro flotando sobre el escenario.
+   
+   — «¡Ha llegado el capítulo final!».
+3. 0:02 — Lluvia alfabética
+   
+   El libro se abre y dispara una tormenta de letras gigantes hacia el enemigo. Cada letra genera una pequeña explosión de tinta.
+4. 0:03 — La sentencia
+   
+   Las letras comienzan a formar la palabra DERROTA frente al rival y se lanzan contra él.
+5. 0:04 — Punto final
+   
+   Un libro gigante cae sobre el enemigo y se cierra de golpe, generando una onda expansiva morada.
+   
+   Edgar grita: «¡PUNTO FINAL!».
+6. 0:05 — Regreso al combate
+   
+   Edgar recoge su libro, se acomoda la ropa y vuelve a su posición de combate.
+Propiedad	Valor
+Lluvia alfabética	6%
+Ataque de la palabra DERROTA	4%
+Impacto del libro gigante	10%
+Daño máximo total	20%
+Duración	5 segundos
+Requisito	Barra de Ultimate al 100%
+
+5. Defensa — B
+
+
+
+
+
+
+
+
+
+
+El escudo del conocimiento
+Edgar utiliza un enorme libro de tapa dura como escudo físico, sujetándolo con ambas manos delante de su cuerpo.
+
+Cuando recibe un golpe, el libro se sacude, desprende algunas páginas y genera chispas moradas. Dependiendo de la dirección del ataque, Edgar deberá orientar el libro hacia su rival.
+- Reducción de daño del 75%.
+- Consumo progresivo de resistencia.
+- Defensa perfecta si se activa en el momento correcto.
+- Animación de apertura y cierre de la defensa.
+- El libro deberá tener un sprite y una caja de colisión propios.
+Al ejecutar una defensa perfecta, aparecerá el texto fluorescente ¡CORRECTO!
+6. Balance de daño oficial
+F
+
+Golpe de exclamación
+
+5%
+
+
+
+
+G
+
+Punto final
+
+5%
+
+
+
+
+V
+
+Patada interrogativa
+
+5%
+
+
+
+
+R+T
+
+Bombardeo silábico
+
+10%
+
+
+
+
+Q+E
+
+Torbellino literario
+
+10%
+
+
+
+
+H
+
+Biblioteca furiosa
+
+15%
+
+
+
+
+J
+
+Apocalipsis literario
+
+20%
+
+
+
+
+Daño máximo de cada movimiento respecto a una barra de vida completa.
+El daño máximo se aplica al ataque completo, no individualmente a cada proyectil. Ninguna animación de múltiples impactos deberá superar el límite correspondiente.
+7. Diálogos de Edgar
+Situación	Diálogo
+Selección	«Saquen sus libros, comenzamos la clase».
+Entrada al combate	«Hoy tenemos evaluación sorpresa».
+Bombardeo silábico	«¡Aprende a separar las sílabas!»
+Torbellino literario	«¡El poder de la literatura!»
+Ataque especial	«¡Lectura obligatoria!»
+Ultimate	«¡Ha llegado el capítulo final!»
+Defensa perfecta	«¡Correcto!»
+Victoria	«Un siete para mí, un uno para ti».
+Derrota	«Necesitaré una evaluación recuperativa».
+
+8. Instrucciones de desarrollo para Claude
+Edgar deberá conservar la estética pixel art retro arcade de los años 2000 de CABROFAIGHT REMASTER, con predominio del morado, dorado y azul eléctrico en sus efectos.
+
+Los golpes y las patadas deben realizarse mediante animaciones corporales reales, no únicamente mediante vectores. Los libros deberán tener páginas animadas, las letras deberán ser legibles y los proyectiles tendrán sus propias cajas de colisión.
+
+Todos los ataques deben funcionar en los diferentes modos de juego, respetar los controles personalizados y sincronizarse correctamente en partidas online.
+
+Los límites de daño son los que estableciste. Las estadísticas, tiempos de recarga, efectos secundarios y porcentaje de protección del escudo son propuestas de diseño que podrán ajustarse durante las pruebas de equilibrio.

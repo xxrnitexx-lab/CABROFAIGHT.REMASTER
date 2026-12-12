@@ -1,0 +1,308 @@
+CABROFAIGHT — IMPLEMENTACIÓN COMPLETA DEL PERSONAJE ALEXIS JARA
+
+1. IDENTIDAD DEL PERSONAJE
+
+Nombre: Alexis Jara.
+
+Categoría: Futbolista.
+
+Estilo de combate: Deportivo, rápido, sorprendente y humorístico.
+
+Alexis Jara es un personaje jugable especializado en ataques relacionados con el fútbol. Combina golpes convencionales, balones de fútbol, jugadas cinematográficas y situaciones cómicas.
+
+IMPORTANTE:
+
+- El diseño visual de Alexis ya está proporcionado.
+- NO inventar otro diseño.
+- NO modificar su vestimenta, colores, proporciones ni apariencia.
+- Utilizar el diseño original proporcionado.
+- Todas sus habilidades deben respetar su identidad futbolística.
+
+2. SISTEMA DE TIEMPO Y RENDIMIENTO
+
+Configurar el juego a 60 FPS.
+
+Un fotograma equivale aproximadamente a 0,01667 segundos.
+
+IMPORTANTE PARA LA PROGRAMACIÓN:
+
+- Utilizar temporizadores basados en tiempo transcurrido real.
+- No depender exclusivamente de contar fotogramas.
+- Respetar las duraciones indicadas.
+- Evitar redondeos que modifiquen las ventanas de bloqueo.
+- Las animaciones deben conservar su velocidad aunque existan pequeñas variaciones de rendimiento.
+
+Los tiempos de preparación, bloqueo, impacto y recuperación deben gestionarse por separado.
+
+3. GOLPES BÁSICOS
+
+F — JAB
+
+Daño: 2%.
+
+Duración de ejecución: 0,15 segundos.
+
+Animación:
+
+- Alexis lanza un puñetazo corto hacia adelante.
+- El movimiento debe ser rápido y directo.
+- Incorporar un pequeño efecto visual al conectar.
+- No utilizar cinemática.
+
+G — CRUZADO
+
+Daño: 2%.
+
+Duración de ejecución: 0,20 segundos.
+
+Animación:
+
+- Alexis gira ligeramente el torso.
+- Lanza un golpe lateral con el brazo.
+- Incorporar un efecto de movimiento.
+- El rival reacciona brevemente al impacto.
+
+Ambos golpes deben poder encadenarse dentro del sistema de combos.
+
+4. PATADA — BALÓN SORPRESA
+
+Control: V.
+
+Daño: 4%.
+
+Duración total: 0,30 segundos.
+Ejecución efectiva de la patada: 0,10 segundos.
+
+Secuencia:
+
+1. Alexis prepara brevemente la pierna durante 0,05 segundos.
+2. Un balón aparece instantáneamente junto a su pie.
+3. Alexis realiza la patada durante los siguientes 0,10 segundos.
+4. El balón sale disparado hacia el rival.
+5. El impacto produce un efecto de partículas.
+6. Alexis recupera su postura de combate.
+
+Recuperación: 0,15 segundos.
+
+El balón debe aparecer de la nada, sin necesidad de que Alexis lo recoja previamente.
+
+5. HABILIDAD ESPECIAL 1 — EL PALO
+
+Control: R + T.
+
+Daño: 10%.
+
+Duración total: 1,50 segundos.
+
+Ventana de bloqueo: 0,20 segundos.
+
+Esta habilidad debe poder bloquearse.
+
+SECUENCIA DE EJECUCIÓN
+
+FASE 1 — PREPARACIÓN (0,15 s)
+Alexis activa la habilidad y realiza el gesto inicial.
+
+FASE 2 — BLOQUEO (0,20 s)
+Aparece una señal visual que advierte al rival.
+
+El rival dispone de exactamente 0,20 segundos para bloquear.
+
+Si bloquea correctamente:
+
+- Cancelar el impacto.
+- No quitar vida.
+- Evitar que se ejecute la cinemática completa.
+
+FASE 3 — CINEMÁTICA (0,65 s)
+Si el rival no bloquea:
+
+1. El combate pasa a una secuencia cinematográfica.
+2. Aparece un arco de fútbol.
+3. Alexis realiza un disparo.
+4. El balón golpea el palo del arco.
+5. El balón rebota inesperadamente hacia el rival.
+
+FASE 4 — IMPACTO (0,10 s)
+El balón golpea al rival y le quita exactamente 10% de vida.
+
+FASE 5 — REGRESO AL COMBATE (0,40 s)
+
+- La cámara vuelve suavemente a su posición original.
+- Alexis recupera el control.
+- El rival vuelve a su animación normal.
+- La música continúa sin interrupciones.
+
+TRANSICIONES
+
+La transición entre combate y cinemática debe ser especialmente cuidada.
+
+NO utilizar:
+
+- Pantallas negras.
+- Cortes bruscos.
+- Cambios repentinos de iluminación.
+- Teletransportaciones involuntarias.
+- Congelamientos visuales.
+
+La cinemática debe sentirse como una extensión natural del combate.
+
+6. HABILIDAD ESPECIAL 2 — GOAT
+
+Control: Q + E.
+
+Daño: 10%.
+
+Duración total: 2,30 segundos.
+
+SECUENCIA
+
+FASE 1 — LLAMADA (0,25 s)
+Alexis realiza un gesto para llamar a una cabra.
+
+FASE 2 — APARICIÓN (0,25 s)
+Una cabra aparece mediante un efecto visual arcade.
+
+FASE 3 — EMBESTIDA (0,65 s)
+La cabra corre directamente hacia el rival y lo embiste.
+
+FASE 4 — IMPACTO (0,10 s)
+El rival pierde exactamente 10% de vida.
+
+FASE 5 — EFECTO GOAT (0,80 s)
+
+Aparece en el centro de la pantalla la palabra:
+
+GOAT
+
+Características:
+
+- Letras violetas fluorescentes.
+- Tipografía retro arcade.
+- Efecto de brillo.
+- Animación de aparición rápida.
+- Pequeñas partículas violetas.
+
+La palabra debe desaparecer progresivamente.
+
+FASE 6 — RECUPERACIÓN (0,25 s)
+Alexis vuelve a su postura de combate.
+
+La cabra desaparece después de completar su embestida.
+
+7. ULTI — LA MANGUERA DEL TERROR
+
+Control: J.
+
+Daño: Variable según la configuración del sistema de ulti.
+
+Ventana de bloqueo: 0,25 segundos.
+
+Duración total: 3,00 segundos.
+
+Esta es la habilidad más espectacular y cómica de Alexis.
+
+MECÁNICA DE BLOQUEO
+
+El rival recibe una señal visual de peligro.
+
+Dispone de exactamente 0,25 segundos para bloquear.
+
+Si bloquea:
+
+- La habilidad queda anulada.
+- No recibe daño.
+- No se ejecuta el chorro de agua.
+
+Si no bloquea:
+
+- Comienza la cinemática.
+
+SECUENCIA CINEMATOGRÁFICA
+
+FASE 1 — PREPARACIÓN (0,30 s)
+Alexis realiza una pequeña pausa antes de ejecutar su ulti.
+
+FASE 2 — BLOQUEO (0,25 s)
+Se comprueba si el rival bloqueó correctamente.
+
+FASE 3 — APARICIÓN DE LA MANGUERA (0,30 s)
+Alexis saca una manguera de la nada.
+
+FASE 4 — CHORRO DE AGUA (1,20 s)
+
+- Alexis apunta directamente al rival.
+- Sale un chorro enorme de agua.
+- El agua ocupa una parte importante de la pantalla.
+- El rival es empujado hacia atrás mediante una animación cómica.
+- Incorporar partículas, salpicaduras y efectos de presión.
+
+FASE 5 — BURLA (0,50 s)
+
+Alexis puede decir aleatoriamente:
+
+«¡JAJAJA!»
+
+«¡¿QUÉ PASÓ?!»
+
+«¡A LAVARSE!»
+
+FASE 6 — REGRESO AL COMBATE (0,45 s)
+
+- El agua desaparece.
+- La manguera desaparece.
+- La cámara vuelve a su posición original.
+- Los personajes recuperan el control.
+
+8. TABLA GENERAL DE MOVIMIENTOS
+
+Movimiento| Control| Daño| Duración
+Jab| F| 2%| 0,15 s
+Cruzado| G| 2%| 0,20 s
+Balón sorpresa| V| 4%| 0,30 s
+El Palo| R + T| 10%| 1,50 s
+GOAT| Q + E| 10%| 2,30 s
+La Manguera del Terror| J| Variable| 3,00 s
+
+9. RESUMEN DE VENTANAS DE BLOQUEO
+
+Habilidad| Tiempo para bloquear
+El Palo| 0,20 segundos
+La Manguera del Terror| 0,25 segundos
+GOAT| Sin bloqueo especial definido
+Patada| Sin bloqueo especial definido
+
+Las ventanas de bloqueo deben comenzar cuando aparece la señal visual correspondiente.
+
+10. REGLAS DE CALIDAD Y PROGRAMACIÓN
+
+1. Todos los ataques deben funcionar con los controles establecidos.
+2. No modificar los daños.
+3. No permitir impactos duplicados de una misma habilidad.
+4. Los ataques bloqueados no deben producir daño.
+5. Las cinemáticas deben mantener sincronizados los personajes, efectos y sonidos.
+6. El jugador debe recuperar el control exactamente al finalizar la recuperación.
+7. No permitir que una cinemática deje al personaje permanentemente congelado.
+8. Los efectos visuales no deben tapar innecesariamente la pantalla.
+9. Las habilidades deben funcionar tanto contra jugadores humanos como contra CPU.
+10. Mantener la compatibilidad con todos los modos de CABROFAIGHT.
+
+11. RESULTADO FINAL ESPERADO
+
+Alexis Jara debe ser un personaje completamente funcional y seleccionable.
+
+Su identidad debe sentirse claramente futbolística.
+
+Sus golpes básicos son rápidos y sencillos.
+
+Su patada utiliza un balón que aparece de la nada.
+
+EL PALO es su jugada cinematográfica más técnica.
+
+GOAT es su habilidad más humorística.
+
+LA MANGUERA DEL TERROR es su ulti más espectacular.
+
+La experiencia debe sentirse fluida, divertida, equilibrada y profesional, con transiciones cinematográficas de calidad arcade.
+
+NO entregar únicamente una descripción conceptual. IMPLEMENTAR los movimientos, controles, animaciones, daños, temporizadores y mecánicas dentro del juego.

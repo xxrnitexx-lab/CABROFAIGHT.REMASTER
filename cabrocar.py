@@ -2,6 +2,7 @@
 import asyncio, math, random, secrets, time, json, re
 from aiohttp import web
 from accounts import getuser, blocked, db
+from avatars import get_avatar
 ROOMS={}; DT=1/30; TRACKS=[('NEON CITY 2000',6000),('DESERT OVERDRIVE',8000),('FROZEN HIGHWAY',7000),('GALACTIC RUSH',5000),('SUNSET COAST',9000),('CABRO ARCADE WORLD',6000)]
 CARS=[(78,16,1.0,1.0),(70,18,1.35,.95),(73,13,.83,1.4),(82,21,.88,.80)]
 POWERS=['NITRO X','CABROBOMB','MISIL','ESCUDO','FREEZE','ACEITE TÓXICO','PULSO MAGNÉTICO','REPARACIÓN','FANTASMA','EMP','SUPER NITRO','CAJA MISTERIOSA']
@@ -20,7 +21,7 @@ async def cast(r,d):await asyncio.gather(*(send(p['ws'],d) for p in list(r['play
 def garage(uid):
  row=db.execute('SELECT * FROM car_profiles WHERE uid=?',(uid,)).fetchone();return dict(row) if row else {'car':0,'color':'#28e6ff','wins':0,'races':0,'points':0}
 def lobby(r):
- return {'type':'lobby','code':r['code'],'host':r['host'],'mode':r['mode'],'laps':r['laps'],'capacity':r['capacity'],'players':[{'id':p['id'],'name':p['name'],'car':p['car'],'color':p['color'],'ready':p['ready'],'vote':p['vote']} for p in r['players'].values()]}
+ return {'type':'lobby','code':r['code'],'host':r['host'],'mode':r['mode'],'laps':r['laps'],'capacity':r['capacity'],'players':[{'id':p['id'],'name':p['name'],'car':p['car'],'color':p['color'],'ready':p['ready'],'vote':p['vote'],'avatar':p.get('avatar')} for p in r['players'].values()]}
 def listings(uid):return [{'code':r['code'],'count':len(r['players']),'capacity':r['capacity'],'mode':r['mode']} for r in ROOMS.values() if r['public'] and r['state']=='lobby' and len(r['players'])<r['capacity'] and not any(blocked(uid,p) for p in r['players'])]
 def start(r):
  votes=[p['vote'] for p in r['players'].values()];r['track']=random.choice([t for t in range(6) if votes.count(t)==max(map(votes.count,range(6)))]) if not r.get('series') else (r['lasttrack']+1)%6;r['lasttrack']=r['track'];r['seed']=secrets.randbelow(100000);r['rng']=random.Random(r['seed']);r['length']=TRACKS[r['track']][1];r['state']='race';r['match']=secrets.token_hex(12);r['t']=-3.;r['event']='';r['eventat']=18.;r['nextelim']=45.;r['first']=None;r['finishers']=[];r['hazards']=[];r['boxes']=[{'z':z,'x':x,'cd':0} for z in range(160,r['length']-50,210) for x in (-.62,0,.62)];r['oil']=[]
@@ -145,7 +146,7 @@ async def handler(request):
     old=candidate['players'].get(uid)
     if old and old['ws'] is None and candidate['state']=='race' and now-old.get('gone',0)<30:old['ws']=ws;r=candidate;await send(ws,snapshot(r));continue
     if candidate['state']!='lobby' or old or len(candidate['players'])>=candidate['capacity'] or any(blocked(uid,other) for other in candidate['players']):await send(ws,{'type':'error','message':'Sala no disponible'});continue
-    r=candidate;g=garage(uid);r['players'][uid]={'id':uid,'name':u['name'],'ws':ws,'car':g['car'],'color':g['color'],'ready':False,'vote':0};await cast(r,lobby(r));continue
+    r=candidate;g=garage(uid);r['players'][uid]={'id':uid,'name':u['name'],'ws':ws,'car':g['car'],'color':g['color'],'ready':False,'vote':0,'avatar':get_avatar(uid)};await cast(r,lobby(r));continue
    if r is None:continue
    p=r['players'][uid]
    if t=='leave':break

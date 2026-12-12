@@ -2,7 +2,7 @@
 import asyncio, json, os, secrets, time
 from pathlib import Path
 from aiohttp import web
-from accounts import api, getuser, blocked
+from accounts import api, getuser, blocked, db
 from avatars import get_avatar
 ROOT=Path(__file__).resolve().parent/'public'
 ROOMS={}; PRESETS=[f'SALA{i:02d}' for i in range(1,13)]; ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -81,7 +81,7 @@ async def ws_handler(request):
                     if not r or r['uids'][1] is not None or r['started'] or blocked(uid,r['uids'][0]):
                         await send(ws,{'type':'error','message':'Sala inexistente, llena o no disponible.'});continue
                     room=r;i=1;r['players'][1]=ws;r['uids'][1]=uid;r['names'][1]=user['name'];r['picks'][1]=0;r['avatars'][1]=None;r['costumes'][1]='main';r['ready'][1]=False
-                await send(ws,{'type':'room','code':code,'seat':i});await broadcast(room,lobby(room));continue
+                db.execute('DELETE FROM invites WHERE dst=? AND code=? AND src=?',(uid,code,room['uids'][0]));db.commit();await send(ws,{'type':'room','code':code,'seat':i});await broadcast(room,lobby(room));continue
             if room is None or ROOMS.get(code) is not room or uid not in room['uids']:continue
             i=room['uids'].index(uid)
             if room['players'][i] is not ws:continue
@@ -120,4 +120,6 @@ async def index(request):return web.FileResponse(ROOT/'index.html',headers={'Cac
 app=web.Application(client_max_size=262144);app['rooms']=ROOMS;app['presets']=PRESETS;app.router.add_get('/api/{action}',api);app.router.add_post('/api/{action}',api);app.router.add_get('/',index);app.router.add_get('/index.html',index);app.router.add_get('/ws',ws_handler);app.router.add_static('/assets/',ROOT/'assets')
 from cabrocar import install as install_cabrocar
 install_cabrocar(app)
+from teams import install as install_teams
+install_teams(app)
 if __name__=='__main__':web.run_app(app,host=os.getenv('HOST','0.0.0.0'),port=int(os.getenv('PORT','8000')))

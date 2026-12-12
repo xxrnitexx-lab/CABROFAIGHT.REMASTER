@@ -77,12 +77,27 @@ async def api(req):
   rows=db.execute('SELECT u.* FROM users u JOIN friends f ON (f.a=u.id AND f.b=?) OR (f.b=u.id AND f.a=?)',(uid,uid)).fetchall()
   incoming=db.execute('SELECT u.name FROM users u JOIN requests r ON r.src=u.id WHERE r.dst=?',(uid,)).fetchall(); outgoing=db.execute('SELECT u.name FROM users u JOIN requests r ON r.dst=u.id WHERE r.src=?',(uid,)).fetchall(); blocks=db.execute('SELECT u.name FROM users u JOIN blocks b ON b.dst=u.id WHERE b.src=?',(uid,)).fetchall(); inv=db.execute('SELECT i.id,i.code,u.name FROM invites i JOIN users u ON u.id=i.src WHERE i.dst=? AND i.expires>?',(uid,now)).fetchall()
   return result({'friends':[profile(r) for r in rows],'incoming':[r['name'] for r in incoming],'outgoing':[r['name'] for r in outgoing],'blocked':[r['name'] for r in blocks],'invites':[dict(r) for r in inv]})
+ if action=='invitations' and method=='GET':
+  inv=db.execute('SELECT i.id,i.code,u.name FROM invites i JOIN users u ON u.id=i.src WHERE i.dst=? AND i.expires>?',(uid,now)).fetchall()
+  return result({'invites':[dict(r) for r in inv]})
  if action=='rooms' and method=='GET':
   rooms=req.app['rooms']; presets=[]
   for i,code in enumerate(req.app['presets'],1):
    r=rooms.get(code);count=sum(x is not None for x in r['uids']) if r else 0
    presets.append({'code':code,'number':i,'count':count,'started':bool(r and r['started']),'available':not r or uid in r['uids'] or (r['uids'][1] is None and not r['started'] and not blocked(uid,r['uids'][0]))})
   return result({'presets':presets,'rooms':[{'code':c,'host':r['names'][0]} for c,r in rooms.items() if c not in req.app['presets'] and r.get('public') and not r['started'] and r['uids'][1] is None and uid not in r['uids'] and not blocked(uid,r['uids'][0])]})
+ if action=='invite-accept' and method=='POST':
+  inv=db.execute('SELECT * FROM invites WHERE id=? AND dst=? AND expires>?',(str(d.get('id','')),uid,now)).fetchone()
+  if not inv:return err('La invitación expiró o ya no existe.',404)
+  tr=req.app.get('team_rooms',{}).get(inv['code'])
+  if tr:
+   members=[p for p in tr['slots'] if p]; host=tr['slots'][tr['host']]
+   if host and host['uid']==inv['src'] and not tr['started'] and (len(members)<len(tr['slots']) or any(p['uid']==uid for p in members)) and friend(uid,inv['src']) and not any(blocked(uid,p['uid']) for p in members):return result({'code':inv['code'],'team':True})
+   db.execute('DELETE FROM invites WHERE id=? AND dst=?',(inv['id'],uid));db.commit();return err('La sala de equipos ya no está disponible.',409)
+  r=req.app['rooms'].get(inv['code'])
+  if not r or r['uids'][0]!=inv['src'] or r['started'] or (r['uids'][1] is not None and r['uids'][1]!=uid) or blocked(uid,inv['src']) or not friend(uid,inv['src']):
+   db.execute('DELETE FROM invites WHERE id=? AND dst=?',(inv['id'],uid));db.commit();return err('La sala ya no está disponible.',409)
+  return result({'code':inv['code']})
  if action=='invite-dismiss' and method=='POST':db.execute('DELETE FROM invites WHERE id=? AND dst=?',(str(d.get('id','')),uid));db.commit();return result({'ok':True})
  if method!='POST':return err('Ruta inválida.',404)
  name=d.get('name',''); other=db.execute('SELECT * FROM users WHERE lower(name)=lower(?)',(name,)).fetchone() if isinstance(name,str) else None
@@ -105,7 +120,11 @@ async def api(req):
   db.execute('INSERT OR IGNORE INTO friends VALUES(?,?)',pair);db.execute('DELETE FROM requests WHERE src=? AND dst=?',(oid,uid))
  elif action=='invite':
   code=str(d.get('code',''));r=req.app['rooms'].get(code)
-  if not friend(uid,oid) or not r or r['uids'][0]!=uid or r['started'] or r['uids'][1] is not None:return err('Crea una sala disponible primero.')
+  tr=req.app.get('team_rooms',{}).get(code)
+  if tr:
+   host=tr['slots'][tr['host']];allowed=host and host['uid']==uid and not tr['started'] and any(p is None for p in tr['slots']) and not any(p and p['uid']==oid for p in tr['slots']) and not any(p and blocked(oid,p['uid']) for p in tr['slots'])
+  else:allowed=r and r['uids'][0]==uid and not r['started'] and r['uids'][1] is None
+  if not friend(uid,oid) or not allowed:return err('Crea una sala disponible primero.')
   db.execute('DELETE FROM invites WHERE src=? AND dst=?',(uid,oid));db.execute('INSERT INTO invites VALUES(?,?,?,?,?)',(secrets.token_hex(12),uid,oid,code,now+300))
  else:return err('Ruta inválida.',404)
  db.commit();return result({'ok':True})

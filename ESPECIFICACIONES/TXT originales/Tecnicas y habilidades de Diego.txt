@@ -1,0 +1,213 @@
+PERSONAJE: DIEGO — EL FAMOSO QUE NADIE CONOCE
+
+[IDENTIDAD]
+
+Nombre: Diego.
+Estilo: Boxeo, patadas, rodillazos y agarres.
+Personalidad: Egocéntrico, presumido y convencido de que es una celebridad mundial, aunque nadie lo reconoce.
+
+Frases características:
+
+- «¡AUTÓGRAFOS!»
+- «¿FOTOS?»
+- «¡UNO A LA VEZ!»
+- «¡SOY UNA ESTRELLA!»
+- «¡ESTO SE HARÁ VIRAL!»
+
+Mantener exactamente el diseño visual de referencia.
+
+---
+
+[COMBATE]
+
+1. GOLPE 1 — AGGRESSIVE JAB
+
+[CONTROL] F
+
+[DAÑO] 5%
+
+[ANIMACIÓN]
+Diego lanza un puñetazo frontal rápido hacia el oponente.
+
+[DIÁLOGO]
+«¡AUTÓGRAFOS!»
+
+[EFECTO]
+Pequeño efecto de impacto al conectar.
+
+2. GOLPE 2 — FOTOGRAFÍA EXCLUSIVA
+
+[CONTROL] G
+
+[DAÑO] 5%
+
+[ANIMACIÓN]
+Diego lanza un segundo puñetazo acompañado de una pose exagerada, como si estuviera posando para una revista.
+
+[DIÁLOGO]
+«¡FOTO EXCLUSIVA!»
+
+[EFECTO]
+Aparece un pequeño destello de cámara fotográfica al conectar.
+
+3. PATADA — MID-KICK
+
+[CONTROL] V
+
+[DAÑO] 5%
+
+[ANIMACIÓN]
+Diego levanta la pierna y ejecuta una patada lateral de alcance medio.
+
+[DIÁLOGO]
+«¡CUIDADO CON MI IMAGEN!»
+
+[EFECTO]
+El rival retrocede ligeramente.
+
+---
+
+[HABILIDADES]
+
+4. HABILIDAD 1 — GUARDA DE CELEBRIDAD
+
+[CONTROL] R + T
+
+[DAÑO] 10%
+
+[ANIMACIÓN]
+Diego levanta los brazos y adopta una postura defensiva.
+
+[DIÁLOGO]
+«¡NO ME SAQUEN FOTOS SIN PERMISO!»
+
+[EFECTO]
+Diego se protege brevemente. Si el rival lo ataca durante la defensa, Diego responde con un contraataque y una pose arrogante.
+
+5. HABILIDAD 2 — RODILLA VIRAL
+
+[CONTROL] Q + E
+
+[DAÑO] 10%
+
+[ANIMACIÓN]
+Diego realiza un salto corto hacia adelante y levanta la rodilla para golpear al rival.
+
+[DIÁLOGO]
+«¡ESTO SE HACE VIRAL!»
+
+[EFECTO]
+Pequeño destello al conectar y retroceso del oponente.
+
+---
+
+[ATAQUE ESPECIAL]
+
+6. ATAQUE ESPECIAL — AGARRE DE PAPARAZZI
+
+[CONTROL] K
+
+[DAÑO] 15%
+
+[DURACIÓN] 0,06 SEGUNDOS.
+
+[ANIMACIÓN]
+Diego se acerca al rival, realiza un agarre y lo empuja con fuerza para finalizar el movimiento.
+
+[DIÁLOGO]
+«¡UNA FOTO Y TE DEJO!»
+
+[EFECTOS VISUALES]
+
+- Pequeños flashes de cámaras.
+- Efecto de impacto.
+- Movimiento exagerado de Diego.
+
+---
+
+[ULTRA / ULTI]
+
+7. ULTI — ¡DIEGO, LA SUPERCELEBRIDAD!
+
+[CONTROL] J
+
+[DAÑO] 25%
+
+[DURACIÓN] 0,06 SEGUNDOS.
+
+[ATMÓSFERA DE LA ULTI]
+
+Al activar la ulti, el escenario se transforma visualmente en una alfombra roja de una premiación internacional.
+
+La iluminación cambia repentinamente:
+
+- Focos de espectáculo apuntan hacia Diego.
+- Aparecen flashes de cámaras fotográficas.
+- El escenario recibe una iluminación de celebridad.
+- Aparecen estrellas y efectos de brillo.
+- La pantalla presenta un destello blanco cinematográfico.
+
+[ANIMACIÓN PRINCIPAL]
+
+Diego aparece en el centro de la escena, levanta una mano, posa como una superestrella y señala hacia el rival.
+
+[DIÁLOGO]
+«¡¡¡AUTÓGRAFOS PARA TODOS!!!»
+
+[ATAQUE]
+
+Una explosión de flashes representa el supuesto momento de máxima fama de Diego.
+
+El rival recibe el impacto y sale despedido hacia atrás.
+
+[FINALIZACIÓN]
+
+Diego termina acomodándose la camisa y realizando una pose de celebridad.
+
+[DIÁLOGO FINAL]
+«¡GRACIAS, GRACIAS! ¡NO EMPUJEN, HAY FOTOS PARA TODOS!»
+
+---
+
+[COMPORTAMIENTO AUTOMÁTICO]
+
+La IA debe incorporar frases aleatorias durante el combate:
+
+- Al comenzar: «¡Llegó la estrella!»
+- Al recibir daño: «¡CUIDADO CON MI CARA!»
+- Al esquivar: «¡IMPOSIBLE FOTOGRAFIARME!»
+- Al fallar: «¡ESA NO ERA LA TOMA!»
+- Al ganar: «¡GRACIAS A TODOS MIS FANS!»
+- Al perder: «¡ESTO ESTABA ARREGLADO!»
+- Al quedarse quieto: «¿FOTOS? ¿ALGUIEN?»
+- Al enfrentarse a varios rivales: «¡UNO A LA VEZ, QUE SOY MUY SOLICITADO!»
+
+---
+
+[TABLA OBLIGATORIA DE DAÑO]
+
+Movimiento| Daño
+Golpe 1| 5%
+Golpe 2| 5%
+Patada| 5%
+Habilidad 1| 10%
+Habilidad 2| 10%
+Ataque especial| 15%
+ULTI| 25%
+
+DAÑO TOTAL POTENCIAL: 75% si todos los movimientos conectan una vez.
+
+[REGLAS TÉCNICAS PARA LA IA]
+
+1. Respetar exactamente los porcentajes de daño indicados.
+2. No aumentar ni reducir los daños.
+3. Los golpes y la patada deben causar exactamente 5%.
+4. Las dos habilidades deben causar exactamente 10% cada una.
+5. El ataque especial debe causar exactamente 15%.
+6. La ulti debe causar exactamente 25%.
+7. La duración indicada para el especial y la ulti es de 0,06 segundos.
+8. No modificar los controles.
+9. Mantener el diseño original de Diego.
+10. Las frases deben variar para evitar repeticiones constantes.
+
+OBJETIVO: Diego debe ser un luchador cómico, exageradamente presumido y convencido de su propia fama, aunque absolutamente nadie le preste atención.

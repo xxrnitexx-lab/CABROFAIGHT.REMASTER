@@ -1,0 +1,11 @@
+---
+*ARCE - CABROFIGHT V4 - KIT FINAL*
+Golpes normales: 1 Jab, 2 Cruzado 3% de daño
+*1. Ondas Sonoras:* Salen de sus orejas gigantes, doble onda, 5% de daño, deja mareado 1 seg.
+
+*2. Chicles Giratorios Big Time:* Tira 3 paquetes de Big Time que giran como boomerang, 5% de daño c/u, dejan chicle en el suelo que te pega y te baja velocidad 1.5 seg.
+
+*3. Capucha Demoníaca (Especial):* Lanza 5 capuchas negras que persiguen y asfixian al rival. 10% de daño en 5 seg, silenciado 2 seg, 40% más lento. Para sacársela hay que spamear salto 5 veces. Sin ojos rojos, Arce sonríe normal.
+
+*4. Ulti Corrida Rápida:* 
+Corre hacia el jugador rival haciendo cinematicas de rayitos y que quite 15% de daño si choca con el rival

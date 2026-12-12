@@ -1,0 +1,218 @@
+. Ataques básicos
+
+
+
+
+
+
+
+
+
+
+F — Jab relámpago
+
+Chamo ejecuta un puñetazo rápido y directo hacia el rostro del rival. Sirve para iniciar combos e interrumpir ataques.
+Daño: 4% · Velocidad muy alta
+
+
+
+
+
+
+
+
+
+
+
+
+G — Cross caraqueño
+
+Lanza un puñetazo cruzado con rotación del torso, acompañado de un destello amarillo, azul y rojo. Empuja ligeramente al enemigo.
+Daño: 7% · Velocidad media
+
+
+
+
+
+
+
+
+
+
+
+
+V — Patada bolivariana
+
+Ejecuta una patada circular a la altura del pecho del enemigo, provocando retroceso y permitiendo continuar con otros ataques.
+Daño: 9% · Alcance medio
+
+2. Habilidades principales
+
+
+
+
+
+
+
+
+
+
+HABILIDAD 01 · R + T Joropo supersónico
+
+Inspirado en el baile tradicional venezolano. Chamo comienza a zapatear a gran velocidad y se desplaza hacia el enemigo realizando una secuencia de patadas rápidas.
+
+
+Guion de animación:(debe de iniciar casi instantáneamente)
+1. Chamo grita: «¡Dale, pues!».
+2. Comienza a sonar un fragmento instrumental original de joropo.
+3. Realiza cuatro patadas consecutivas mientras avanza.
+4. Termina con un giro y una patada que empuja al rival.
+5. Aparecen partículas amarillas, azules y rojas.
+Propiedad	Valor
+Daño total	10%
+Recarga	8 segundos
+Tipo	Combo terrestre
+Impactos	5
+Efecto	Retroceso
+
+
+
+
+
+
+
+
+
+
+
+
+HABILIDAD 02 · Q + E Impacto del Salto Ángel
+
+Inspirado en la famosa cascada venezolana. Chamo salta a gran altura y desciende violentamente sobre el escenario, generando una explosión de agua.
+
+
+Guion de animación:
+1. Chamo flexiona las piernas.
+2. Salta rápidamente hacia arriba.
+3. Aparece una corriente de agua pixelada alrededor de su cuerpo.
+4. Desciende con una patada vertical.
+5. Al tocar el suelo, genera una onda expansiva acuática que levanta a los enemigos cercanos.
+Propiedad	Valor
+Daño	10%
+Recarga	12 segundos
+Tipo	Ataque aéreo
+Efecto	Lanzamiento del rival
+Alcance	Área mediana
+
+3. Ataque especial — H
+
+
+
+
+
+
+
+
+
+
+AREPAZO EXTREMO
+Chamo saca tres arepas y las lanza directamente hacia la cara del enemigo como proyectiles.
+
+Concepto de trayectoria de los proyectiles.
+Guion de animación:
+- Chamo grita: «¡Toma tu arepita!».
+- Saca una arepa con cada mano y una tercera desde su bolsillo.
+- Lanza las tres arepas consecutivamente.
+- Al impactar contra el rostro del rival, se generan migajas en pixel art.
+- El último impacto deja aturdido brevemente al enemigo.
+Propiedad	Valor
+Daño por arepa	7%
+Daño máximo	21%
+Recarga	18 segundos
+Aturdimiento	0,7 segundos
+Alcance	Largo
+
+4. Ultimate — J
+
+
+
+
+
+
+
+
+
+
+ULTIMATE EXCLUSIVACHAMYTO OVERDOSE
+Lluvia de Chamitos
+
+Chamo desata una tormenta de botellitas de Chamitos, utilizando como referencia visual el producto que adjuntaste.
+
+
+Secuencia cinemática de la Ultimate
+1. 0:00 — Activación
+   
+   La pantalla se oscurece, el combate entra brevemente en cámara lenta y la cámara enfoca a Chamo.
+2. 0:01 — Transformación
+   
+   Chamo saca un paquete de seis Chamitos, bebe uno y comienza a emitir un aura azul eléctrica.
+3. 0:02 — Diálogo
+   
+   Chamo grita: «¡¡ACTIVANDO EL PODER DEL CHAMITO!!».
+4. 0:03 — Bombardeo
+   
+   Aparecen decenas de botellitas flotando alrededor de Chamo. Las lanza rápidamente contra el rival.
+5. 0:05 — Impacto final
+   
+   Chamo lanza un Chamito gigante que explota en una salpicadura blanca con partículas azules y rojas.
+6. 0:06 — Finalización
+   
+   El escenario vuelve a la normalidad y Chamo se limpia la boca con tranquilidad.
+
+Propiedad	Valor
+Daño máximo	20%
+Duración	6 segundos
+Requisito	Barra de Ultimate al 100%
+Proyectiles	12 pequeños y 1 gigante
+Tipo	Bombardeo a distancia
+Efecto final	Retroceso extremo
+
+5. Defensa — B
+Escudo tricolor
+
+Chamo cruza los brazos en posición defensiva mientras aparece un aura pixelada con los colores de Venezuela.
+
+Al recibir un golpe, aparecen pequeñas chispas amarillas, azules y rojas.
+- Reduce el daño recibido en un 75%.
+- Consume resistencia mientras se mantiene activado.
+- Si se activa justo antes de recibir un golpe, ejecuta una defensa perfecta.
+- No permite atacar mientras se mantiene la defensa.
+6. Resumen de controles
+Tecla	Movimiento
+F	Jab relámpago
+G	Cross caraqueño
+V	Patada bolivariana
+ R+ T	Joropo supersónico
+
+Q + E	Impacto del Salto Ángel
+H	Arepazo extremo
+J	Chamyto Overdose
+B	Escudo tricolor
+
+7. Diálogos del personaje
+Situación	Diálogo
+Entrada al combate	«¡Llegó el Chamo, papá!»
+Selección de personaje	«¡Dale, pues!»
+Habilidad 1	«¡Puro ritmo venezolano!»
+Habilidad 2	«¡Desde el Salto Ángel!»
+Ataque especial	«¡Toma tu arepita!»
+Ultimate	«¡EL PODER DEL CHAMITO!»
+Victoria	«¡Mucho Chamito para ti, mi pana!»
+Derrota	«Chamo... me faltó otro Chamito».
+
+8. Instrucciones para el desarrollo del Remaster
+Todas las animaciones deberán respetar la estética pixel art arcade de los 2000 de CABROFAIGHT. Los movimientos deben estar realmente animados mediante el cuerpo del personaje, evitando representar los golpes únicamente con vectores o efectos visuales.
+
+Las arepas y los Chamitos deberán tener sus propios sprites, animaciones, trayectorias y cajas de colisión. Los efectos deberán funcionar tanto en combates locales como online y mantenerse sincronizados entre jugadores.
+
+Los porcentajes de daño, tiempos de recarga y estadísticas son valores iniciales que propongo para Chamo; deberán ajustarse durante las pruebas de equilibrio del Remaster.
