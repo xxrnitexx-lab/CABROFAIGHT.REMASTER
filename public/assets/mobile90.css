@@ -1,0 +1,61 @@
+/* V9.0: top utility strip, unobstructed arena and independent thumb pads. */
+#game .gamebar{margin:0 0 7px;min-height:34px;gap:6px;justify-content:flex-end}
+#game .gamebar #hint{margin-right:auto}
+#mobileRotate,#rotateNotice{display:none}
+@media (pointer:coarse),(max-width:750px){
+ body.mobile-combat #app>header{display:none!important}
+ body.mobile-combat #app{max-width:none;padding:0 max(6px,env(safe-area-inset-right)) 4px max(6px,env(safe-area-inset-left))}
+ body.mobile-combat #game{padding:4px 0;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
+ body.mobile-combat #game .gamebar{display:flex;flex-wrap:nowrap;justify-content:flex-end;min-height:31px;margin:0 0 4px;gap:4px;padding-top:env(safe-area-inset-top)}
+ body.mobile-combat #game .gamebar #hint{display:none}
+ body.mobile-combat #game .gamebar #netBadge{display:block;font-size:9px;max-width:25%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:auto}
+ body.mobile-combat #game .gamebar #netBadge.hidden{display:none!important}
+ body.mobile-combat #game .gamebar button{font-size:11px;padding:7px 9px;min-height:31px;white-space:nowrap}
+ body.mobile-combat #game .gamebar #fps{margin-right:auto;font-size:9px!important}
+ body.mobile-combat #mobileRotate{display:block}
+ body.mobile-combat #game #arena{width:100%;max-width:none;margin:0 auto}
+ body.mobile-combat #game #arena canvas{width:100%;height:auto;display:block}
+ body.mobile-combat #touch{position:relative;inset:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 2px;pointer-events:none;user-select:none;touch-action:none}
+ body.mobile-combat #touch .touchgroup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0;flex:1;pointer-events:none}
+ body.mobile-combat #touch .touchgroup button{height:clamp(41px,8.7vw,60px);min-width:0;padding:0 2px;border-radius:12px;font-weight:900;font-size:clamp(10px,2.2vw,14px);pointer-events:auto;touch-action:none;background:linear-gradient(160deg,#293959e8,#141c36e8);border:1px solid #7489b3;color:#f5faff;box-shadow:0 2px 0 #050913}
+ body.mobile-combat #touch .touchgroup button:active{background:#25e5ef;color:#071324;transform:scale(.94)}
+ body.mobile-combat #touch .move-pad button[data-act=jump]{grid-column:2;grid-row:1}
+ body.mobile-combat #touch .move-pad button[data-act=left]{grid-column:1;grid-row:2}
+ body.mobile-combat #touch .move-pad button[data-act=right]{grid-column:3;grid-row:2}
+ body.mobile-combat #touch .move-pad button[data-act=down]{grid-column:2;grid-row:2}
+ body.mobile-combat #touch .move-pad button[data-act=guard]{grid-column:1;grid-row:3;background:linear-gradient(145deg,#285f64,#152c39)}
+ body.mobile-combat #touch .move-pad button[data-act=run]{grid-column:3;grid-row:3}
+ body.mobile-combat #touch .move-pad button[data-act=left],body.mobile-combat #touch .move-pad button[data-act=right],body.mobile-combat #touch .move-pad button[data-act=jump],body.mobile-combat #touch .move-pad button[data-act=down]{font-size:22px;border-radius:50%}
+ body.mobile-combat #touch button[data-act=special]{background:linear-gradient(145deg,#295e97,#1a365e)}
+ body.mobile-combat #touch button[data-act=ulti]{background:linear-gradient(145deg,#9f3b61,#60283d);border-color:#ff82a2;grid-column:2}
+ body.mobile-combat #touch button[data-act^=tech]{background:linear-gradient(145deg,#6c4194,#3d285e);border-color:#a580e6}
+ body.mobile-combat #touch button[data-act=punch],body.mobile-combat #touch button[data-act=combo],body.mobile-combat #touch button[data-act=kick]{background:linear-gradient(145deg,#2d496a,#1b2540)}
+ body.mobile-combat #game.mobile-local #touch .touchgroup{flex:0 0 calc(50% - 4px)}
+ body.mobile-combat #trainingTools{justify-content:center;margin-top:3px;gap:4px}
+ body.mobile-combat #trainingTools button{font-size:10px;padding:4px 7px}
+}
+@media (orientation:portrait) and (max-width:750px){body.mobile-combat #rotateNotice{display:block;text-align:center;color:#c7f6ff;background:#16223d;font-size:11px;padding:7px;border-radius:6px;margin-bottom:5px} }
+@media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-height:540px){
+ body.mobile-combat #game:not(.mobile-local){--pad:clamp(104px,19vw,158px);--top:40px;min-height:calc(100dvh - 4px);display:flex;flex-direction:column;justify-content:flex-start}
+ body.mobile-combat #game:not(.mobile-local) #arena{width:min(calc(100% - var(--pad)*2 - 12px),calc((100dvh - 48px)*1.77778));max-width:none;flex:0 0 auto;margin:0 auto}
+ body.mobile-combat #game:not(.mobile-local):has(#trainingTools:not(.hidden)) #arena{width:min(calc(100% - var(--pad)*2 - 12px),calc((100dvh - 76px)*1.77778))}
+ body.mobile-combat #game:not(.mobile-local) #touch{position:absolute;inset:calc(var(--top) + env(safe-area-inset-top)) 0 9px;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:0;margin:0;z-index:2;pointer-events:none}
+ body.mobile-combat #game:not(.mobile-local) #touch .touchgroup{width:var(--pad);flex:0 0 var(--pad);gap:4px}
+ body.mobile-combat #game:not(.mobile-local) #touch .touchgroup button{height:clamp(34px,13vh,55px);font-size:clamp(9px,1.45vw,13px);border-radius:10px}
+ body.mobile-combat #game:not(.mobile-local) #touch .move-pad button[data-act=jump],body.mobile-combat #game:not(.mobile-local) #touch .move-pad button[data-act=left],body.mobile-combat #game:not(.mobile-local) #touch .move-pad button[data-act=right],body.mobile-combat #game:not(.mobile-local) #touch .move-pad button[data-act=down]{font-size:21px;border-radius:50%}
+ body.mobile-combat #game:not(.mobile-local) #touch .touchgroup:nth-child(n+3){position:absolute;bottom:0;left:0;display:flex;flex-wrap:wrap;width:var(--pad)}
+ body.mobile-combat #game:not(.mobile-local) #touch .touchgroup:nth-child(n+3) button{flex:1 1 45%;height:29px;font-size:9px}
+ body.mobile-combat #game.mobile-local #arena{width:min(100%,calc((100dvh - 182px)*1.77778));min-width:240px}
+ body.mobile-combat #game.mobile-local #touch{flex-wrap:nowrap;gap:4px}
+ body.mobile-combat #game.mobile-local #touch .touchgroup{flex:1 1 0;gap:3px}
+ body.mobile-combat #game.mobile-local #touch .touchgroup button{height:35px;font-size:9px}
+}
+@media (pointer:coarse),(max-width:750px){
+ body.mobile-combat #touch .attack-pad button[data-act=punch]{grid-column:1;grid-row:1}
+ body.mobile-combat #touch .attack-pad button[data-act=combo]{grid-column:2;grid-row:1}
+ body.mobile-combat #touch .attack-pad button[data-act=kick]{grid-column:3;grid-row:1}
+ body.mobile-combat #touch .attack-pad button[data-act=tech1]{grid-column:1;grid-row:2}
+ body.mobile-combat #touch .attack-pad button[data-act=tech2]{grid-column:2;grid-row:2}
+ body.mobile-combat #touch .attack-pad button[data-act=special]{grid-column:3;grid-row:2}
+ body.mobile-combat #touch .attack-pad button[data-act=ulti]{grid-column:2;grid-row:3}
+}
