@@ -160,7 +160,7 @@ function normalStrikePose(f,b){
  if(air){for(let q of [prep,impact,follow,returnPose]){if(!kick){q[4]=-.50;q[5]=.48;q[6]=.72;q[7]=-.44;}else{q[support]=.46;q[support+1]=-.40;}q[10]=0;}}
  return poseTrack(p,[[0,start],[c*.35,prep],[c*.68,blend(prep,impact,.34)],[c,impact],[c+.035,impact],[c+(1-c)*.28,follow],[c+(1-c)*.65,returnPose],[1,b]]);
 }
-function attackPose(f,base){const a=f.attack,id=f.r.id,p=unit(finite(a?.t)/Math.max(.001,finite(a?.duration,1))),k=a?.type;
+function attackPose(f,base){const a=f.attack,id=combatSource(f,a?.type),p=unit(finite(a?.t)/Math.max(.001,finite(a?.duration,1))),k=a?.type;
  if(isTech(k))return techPose(f,base);
  if(['punch','kick','combo'].includes(k))return normalStrikePose(f,base);
  if(k==='special'){
@@ -192,7 +192,7 @@ function attackPose(f,base){const a=f.attack,id=f.r.id,p=unit(finite(a?.t)/Math.
 function solveLeg(l,goal){const A=len(l.a,l.b),B=len(l.b,l.c),x=finite(goal.x),y=finite(goal.y),d=limit(Math.hypot(x,y),Math.abs(A-B)+.01,A+B-.01),dir=Math.atan2(x,y),bend=Math.acos(limit((A*A+d*d-B*B)/(2*A*d),-1,1)),a=dir+bend;let k=pt(Math.sin(a)*A,Math.cos(a)*A),t=pt(Math.sin(dir)*d,Math.cos(dir)*d);return [a,angle(k,t)];}
 function walkPose(f,base,r){const scale=r.base/r.h,cycle=finite(f.gait),d=finite(f.walkDir,1)||1,run=!!f.run,step=(run?72:60)/scale;let q=base.slice();for(let i=0;i<2;i++){let t=((cycle+i*.5)%1+1)%1,contact=run?.46:.60,stance=t<contact,u=stance?t/contact:(t-contact)/(1-contact),x=stance?mix(step*.5,-step*.5,u):mix(-step*.5,step*.5,ease(u)),lift=stance?0:Math.sin(Math.PI*u)*(run?33:19)/scale,l=r.legs[i];let y=(len(l.a,l.b)+len(l.b,l.c))*(run?.87:.94)-lift;let [a,b]=solveLeg(l,pt(x*d,y));q[4+i*2]=a;q[5+i*2]=b;q[12+i]=stance?0:-.32*Math.sin(Math.PI*u)*d;}
  let sw=Math.sin(cycle*2*Math.PI),cw=Math.cos(cycle*2*Math.PI);if(run){q[0]=.05+.88*sw*d;q[2]=.05-.88*sw*d;q[1]=2.42+.38*sw*d;q[3]=2.42-.38*sw*d;}else{q[0]=base[0]+.19*sw*d;q[2]=base[2]-.19*sw*d;q[1]=2.82+.13*sw*d;q[3]=2.92-.13*sw*d;}q[8]=(run?-.25:-.105)*d+.045*sw;q[9]=(run?4:2)*sw;q[10]=(run?4.5:2.0)*(1-cw*cw);return q;}
-function rawPose(f){let id=f.r?.id||'matteo',b=neutral(id,finite(f.animTime)),r=getRig(id);if(f.lose||f.down>0){return poseFrom(b,{0:-.9,1:.2,2:.55,3:1.1,4:-.35,5:.4,6:.62,7:-.30,8:.1,9:0,10:0,11:-Math.PI/2,12:0,13:0});}
+function rawPose(f){let id=f.r?.id||'matteo',b=neutral(id,finite(f.animTime)),r=getRig(id,f.costume);if(f.lose||f.down>0){return poseFrom(b,{0:-.9,1:.2,2:.55,3:1.1,4:-.35,5:.4,6:.62,7:-.30,8:.1,9:0,10:0,11:-Math.PI/2,12:0,13:0});}
  if(f.win)return poseFrom(b,{0:-1.65,1:-2.75,2:1.9,3:2.75,8:0,10:Math.abs(Math.sin(finite(f.animTime)*6))*5});
  if(f.stun>0){let z=ease(unit(f.stun/.20));return blend(b,poseFrom(b,{0:-1.03,1:1.35,2:.17,3:1.45,8:.43,9:-18,4:-.83,5:.24,6:.70,7:-.40}),z);}
  if(f.attack)return attackPose(f,b);

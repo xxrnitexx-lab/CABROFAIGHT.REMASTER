@@ -2,8 +2,7 @@
 import hashlib, hmac, json, os, re, secrets, sqlite3, time
 from pathlib import Path
 from aiohttp import web
-DB=Path(os.environ.get('CABRO_DB','data/cabro.sqlite3')); DB.parent.mkdir(parents=True,exist_ok=True)
-db=sqlite3.connect(DB); db.row_factory=sqlite3.Row
+from database import db, TEMPORARY_HOST
 db.executescript('''PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, name TEXT UNIQUE COLLATE NOCASE, pass TEXT NOT NULL, recovery TEXT NOT NULL, created INTEGER, seen INTEGER, progress TEXT, revision INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, uid TEXT REFERENCES users(id), expires INTEGER);
@@ -11,7 +10,8 @@ CREATE TABLE IF NOT EXISTS requests(src TEXT REFERENCES users(id), dst TEXT REFE
 CREATE TABLE IF NOT EXISTS friends(a TEXT REFERENCES users(id), b TEXT REFERENCES users(id), PRIMARY KEY(a,b));
 CREATE TABLE IF NOT EXISTS blocks(src TEXT REFERENCES users(id), dst TEXT REFERENCES users(id), PRIMARY KEY(src,dst));
 CREATE TABLE IF NOT EXISTS invites(id TEXT PRIMARY KEY, src TEXT, dst TEXT, code TEXT, expires INTEGER);
-'''); db.commit()
+'''); db.execute('CREATE UNIQUE INDEX IF NOT EXISTS users_name_fold ON users(lower(name))'); db.commit()
+from avatars import get_avatar, save_avatar
 TTL=60*60*24*180; attempts={}; COOKIE='cabro_session'
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def password(s):
@@ -19,6 +19,7 @@ def password(s):
 def verify(s,stored):
  salt,hash_=stored.split(':');return hmac.compare_digest(hash_,hashlib.scrypt(s.encode(),salt=bytes.fromhex(salt),n=16384,r=8,p=1).hex())
 def getuser(req):
+ if TEMPORARY_HOST: return None
  token=req.cookies.get(COOKIE,''); return db.execute('SELECT u.* FROM users u JOIN sessions s ON u.id=s.uid WHERE s.token=? AND s.expires>?',(digest(token),int(time.time()))).fetchone() if token else None
 def profile(u):return {'name':u['name'],'created':u['created'],'status':'Conectado' if time.time()-u['seen']<45 else 'Desconectado','level':1,'rank':'Sin clasificación'}
 def result(d={},status=200):return web.json_response(d,status=status,headers={'Cache-Control':'no-store'})
@@ -26,10 +27,11 @@ def err(s,status=400):return result({'error':s},status)
 def session(req,u,recovery=None):
  token=secrets.token_urlsafe(32); now=int(time.time()); db.execute('DELETE FROM sessions WHERE expires<=?',(now,)); old=req.cookies.get(COOKIE); 
  if old:db.execute('DELETE FROM sessions WHERE token=?',(digest(old),))
- db.execute('INSERT INTO sessions VALUES(?,?,?)',(digest(token),u['id'],now+TTL));db.commit(); r=result({'user':profile(u),**({'recovery':recovery} if recovery else {})});r.set_cookie(COOKIE,token,max_age=TTL,httponly=True,secure=req.secure or req.headers.get('X-Forwarded-Proto')=='https',samesite='Strict',path='/');return r
+ db.execute('INSERT INTO sessions VALUES(?,?,?)',(digest(token),u['id'],now+TTL));db.commit(); r=result({'user':profile(u),**({'recovery':recovery} if recovery else {})});r.set_cookie(COOKIE,token,max_age=TTL,httponly=True,secure=req.secure or req.headers.get('X-Forwarded-Proto')=='https',samesite='Lax',path='/');return r
 def blocked(a,b):return db.execute('SELECT 1 FROM blocks WHERE (src=? AND dst=?) OR (src=? AND dst=?)',(a,b,b,a)).fetchone()
 def friend(a,b):return db.execute('SELECT 1 FROM friends WHERE a=? AND b=?',tuple(sorted([a,b]))).fetchone()
 async def api(req):
+ if TEMPORARY_HOST:return err('Falta configurar DATABASE_URL en Render. Las cuentas necesitan almacenamiento permanente.',503)
  action=req.match_info['action'];method=req.method
  if method=='POST':
   origin=req.headers.get('Origin'); expected=('https' if req.secure or req.headers.get('X-Forwarded-Proto')=='https' else 'http')+'://'+req.host
@@ -43,7 +45,7 @@ async def api(req):
   if len(recent)>=8:return err('Demasiados intentos. Intenta en un minuto.',429)
   recent.append(now); name=d.get('name',''); pw=d.get('password','');
   if not isinstance(name,str) or not re.fullmatch(r'[\w ]{3,24}',name,flags=re.UNICODE) or name!=name.strip() or not isinstance(pw,str) or not 4<=len(pw)<=128:return err('Usuario: 3–24 letras, números, espacios o guion bajo. Contraseña: 4–128 caracteres.')
-  row=db.execute('SELECT * FROM users WHERE name=?',(name,)).fetchone()
+  row=db.execute('SELECT * FROM users WHERE lower(name)=lower(?)',(name,)).fetchone()
   if action=='register':
    if row:return err('Nombre no disponible.',409)
    if d.get('confirm',pw)!=pw:return err('Las contraseñas no coinciden.')
@@ -58,7 +60,11 @@ async def api(req):
  uid=u['id'];db.execute('UPDATE users SET seen=? WHERE id=?',(now,uid));db.commit()
  if action=='me' and method=='GET':
   token=req.cookies[COOKIE];db.execute('UPDATE sessions SET expires=? WHERE token=?',(now+TTL,digest(token)));db.commit()
-  r=result({'user':profile(dict(u)|{'seen':now}),'progress':json.loads(u['progress']) if u['progress'] else None,'revision':u['revision']});r.set_cookie(COOKIE,token,max_age=TTL,httponly=True,secure=req.secure or req.headers.get('X-Forwarded-Proto')=='https',samesite='Strict',path='/');return r
+  r=result({'user':profile(dict(u)|{'seen':now}),'progress':json.loads(u['progress']) if u['progress'] else None,'revision':u['revision']});r.set_cookie(COOKIE,token,max_age=TTL,httponly=True,secure=req.secure or req.headers.get('X-Forwarded-Proto')=='https',samesite='Lax',path='/');return r
+ if action=='avatar' and method=='GET':return result({'avatar':get_avatar(uid)})
+ if action=='avatar' and method=='POST':
+  try:return result({'avatar':save_avatar(uid,d.get('avatar'))})
+  except ValueError as e:return err(str(e))
  if action=='logout' and method=='POST':
   db.execute('DELETE FROM sessions WHERE token=?',(digest(req.cookies.get(COOKIE,'')),));db.commit();r=result({'ok':True});r.del_cookie(COOKIE,path='/');return r
  if action=='progress' and method=='POST':
@@ -74,12 +80,12 @@ async def api(req):
  if action=='rooms' and method=='GET':
   rooms=req.app['rooms']; presets=[]
   for i,code in enumerate(req.app['presets'],1):
-   r=rooms.get(code);count=sum(x is not None for x in r['players']) if r else 0
-   presets.append({'code':code,'number':i,'count':count,'started':bool(r and r['started']),'available':not r or (count<2 and not r['started'] and uid not in r['uids'] and not blocked(uid,r['uids'][0]))})
-  return result({'presets':presets,'rooms':[{'code':c,'host':r['names'][0]} for c,r in rooms.items() if c not in req.app['presets'] and r.get('public') and not r['started'] and r['players'][1] is None and uid not in r['uids'] and not blocked(uid,r['uids'][0])]})
+   r=rooms.get(code);count=sum(x is not None for x in r['uids']) if r else 0
+   presets.append({'code':code,'number':i,'count':count,'started':bool(r and r['started']),'available':not r or uid in r['uids'] or (r['uids'][1] is None and not r['started'] and not blocked(uid,r['uids'][0]))})
+  return result({'presets':presets,'rooms':[{'code':c,'host':r['names'][0]} for c,r in rooms.items() if c not in req.app['presets'] and r.get('public') and not r['started'] and r['uids'][1] is None and uid not in r['uids'] and not blocked(uid,r['uids'][0])]})
  if action=='invite-dismiss' and method=='POST':db.execute('DELETE FROM invites WHERE id=? AND dst=?',(str(d.get('id','')),uid));db.commit();return result({'ok':True})
  if method!='POST':return err('Ruta inválida.',404)
- name=d.get('name',''); other=db.execute('SELECT * FROM users WHERE name=?',(name,)).fetchone() if isinstance(name,str) else None
+ name=d.get('name',''); other=db.execute('SELECT * FROM users WHERE lower(name)=lower(?)',(name,)).fetchone() if isinstance(name,str) else None
  if not other or other['id']==uid:return err('Jugador no encontrado o no válido.',404)
  oid=other['id']; pair=tuple(sorted([uid,oid]))
  if action=='search':return result({'user':profile(other)}) if not blocked(uid,oid) else err('Jugador no disponible.',404)
@@ -99,7 +105,7 @@ async def api(req):
   db.execute('INSERT OR IGNORE INTO friends VALUES(?,?)',pair);db.execute('DELETE FROM requests WHERE src=? AND dst=?',(oid,uid))
  elif action=='invite':
   code=str(d.get('code',''));r=req.app['rooms'].get(code)
-  if not friend(uid,oid) or not r or r['uids'][0]!=uid or r['started'] or r['players'][1] is not None:return err('Crea una sala disponible primero.')
+  if not friend(uid,oid) or not r or r['uids'][0]!=uid or r['started'] or r['uids'][1] is not None:return err('Crea una sala disponible primero.')
   db.execute('DELETE FROM invites WHERE src=? AND dst=?',(uid,oid));db.execute('INSERT INTO invites VALUES(?,?,?,?,?)',(secrets.token_hex(12),uid,oid,code,now+300))
  else:return err('Ruta inválida.',404)
  db.commit();return result({'ok':True})
