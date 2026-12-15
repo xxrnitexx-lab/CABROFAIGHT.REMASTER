@@ -1,0 +1,6 @@
+CABROFAIGHT 9.3.5 — HAIR STUDIO
+- Cofy excluido de los dos selectores de protagonista de historia, no de sus combates narrativos ni de otros modos. Si un antiguo punto de control usa Cofy como protagonista libre, se sustituye por Matteo sin reiniciar el capítulo.
+- 22 opciones de cabello (14 nuevas, siete diseños anteriores rehechos y rapado sin cabello). Seis colores existentes, texturas, reflejos, sombras y caché de sprites para combate.
+- El catálogo validado del servidor acepta los estilos nuevos sin migrar la base de datos. Conserva diseños anteriores.
+- Parche para V9.3.4: extraer en la raíz del repositorio, reemplazar, Commit, Push origin, desplegar en Render. Mantener DATABASE_URL.
+Pruebas: render aislado de 22 estilos y 132 combinaciones, validación de selector, guardado tras reinicio local y selección online de dos avatares. No probado en Render.

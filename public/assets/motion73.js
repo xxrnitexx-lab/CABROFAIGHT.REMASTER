@@ -2,13 +2,13 @@
 // A production browser never has to read canvas pixels to construct a fighter.
 const motion73Cache=new Map();
 const motion73Key=(id,costume)=>`${id}-${costume||(typeof v4CurrentKind==='function'&&v4Poses[id]?v4CurrentKind(id):'main')}`;
-function motion73Load(id,costume){const key=motion73Key(id,costume),data=MOTION73_DATA[key];if(!data)return null;if(motion73Cache.has(key))return motion73Cache.get(key);const im=new Image(),entry={data,im,ready:false,failed:false};motion73Cache.set(key,entry);im.onload=()=>{entry.ready=true;entry.failed=false;};im.onerror=()=>{entry.failed=true;console.error('No se pudo cargar el rig',key);};im.src=data.src;return entry;}
+function motion73Load(id,costume){const key=motion73Key(id,costume),data=MOTION73_DATA[key];if(!data)return null;if(motion73Cache.has(key))return motion73Cache.get(key);const entry={data,im:null,ready:false,failed:false,started:performance.now(),attempt:0};motion73Cache.set(key,entry);function request(){const im=new Image();entry.im=im;let attempt=++entry.attempt;const fail=()=>{if(entry.im!==im||entry.ready||entry.failed)return;if(attempt<2){request();}else{entry.failed=true;console.warn('Rig no disponible, usando sprite:',key);}};im.onload=()=>{if(entry.im!==im)return;entry.ready=true;entry.failed=false;};im.onerror=fail;im.src=data.src+(attempt>1?'?retry=934':'');setTimeout(fail,3500);}request();return entry;}
 const old73GetRig=getRig,old73DrawArticulated=drawArticulated;
 getRig=function(id,costume){const pack=motion73Load(id,costume);return pack?.data||old73GetRig(id);};
 const old73PrepareAtlas=prepareAtlas,old73Pending=atlasesPending;
 prepareAtlas=function(a,b){for(const id of new Set([a,b])){if(!motion73Load(id))loadAtlas(id);}};
 let motion73LoadNotice='';
-atlasesPending=function(){return [p1,p2].some(f=>{if(!f?.r)return false;const pack=motion73Load(f.r.id,f.costume);if(!pack){const a=atlasCache.get(f.r.id);return !!a&&!a.ready&&!a.failed;}if(pack.failed){if(motion73LoadNotice!==pack.data.src){motion73LoadNotice=pack.data.src;paused=true;overlay('ERROR DE RECURSOS','No se pudo cargar la animación. Recarga la página para volver a intentarlo.',[['Recargar',()=>location.reload()],['Menú principal',exit]]);}return true;}return !pack.ready;});};
+atlasesPending=function(){return [p1,p2].some(f=>{if(!f?.r)return false;const pack=motion73Load(f.r.id,f.costume);if(!pack){const a=atlasCache.get(f.r.id);return !!a&&!a.ready&&!a.failed;}return !pack.ready&&!pack.failed&&performance.now()-pack.started<4500;});};
 const motion73Stats={draws:0,missing:0,poses:Object.create(null)};
 // V7.6: continuous textured skin. No circular joints or independent thigh/shin overlays.
 function motion73Layout(f,q,r){const parts=[];

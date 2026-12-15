@@ -1,0 +1,9 @@
+CABROFAIGHT V9.3.4 — IDENTIDAD Y COMBATE
+Instalar sobre V9.3.3 (parche) o usar ZIP completo. Conservar .git y DATABASE_URL de Render.
+- Reintento de carga de rig y sprite de respaldo para impedir bloqueo por textura ausente.
+- Retratos por interlocutor, nombre dinámico de llamada/transmisión y cámara de diálogo.
+- Civil Jaque: sprites del material proporcionado, con pose agachada y salida animada.
+- 14 luchadores no villanos seleccionables al iniciar historia; capítulos con protagonistas específicos se conservan.
+- 44 técnicas con estilos identificados individualmente, cambios de coreografía y proyectiles para técnicas repetidas. Especiales/ultis revisadas de Alexis, Diego y Chamo. Se conserva índice de habilidades guardadas.
+- No hay migración de base de datos ni reinicio de puntos de control de edición 93.
+Pruebas: sintaxis JS, catálogo y recursos, combos, plataformas; prueba aislada Chromium de selección, interlocutores y transición con rig fallido. Falta partida completa en Render y revisión visual de todas las técnicas y capítulos.
