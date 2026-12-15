@@ -1,0 +1,1 @@
+CABROFAIGHT V8.7 — habilidades personalizadas. Dos técnicas de personajes distintos, un especial y una ulti, guardados en la cuenta. Mantiene DATABASE_URL y el servidor existente.

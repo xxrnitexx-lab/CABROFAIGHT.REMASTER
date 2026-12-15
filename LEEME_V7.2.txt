@@ -1,0 +1,18 @@
+CABROFAIGHT V7.2 — COMBAT FLOW
+
+Base: V7.1 Offline. Se conservan cuentas, amigos, salas, invitado, campaña, música, mandos y recursos remasterizados.
+
+CAMBIOS DE COMBATE
+F / U: jab alternado, con variantes a distinta altura.
+G / P: cruzado y gancho alternados, un impacto por pulsación (antes era un combo automático de tres golpes).
+V / I: patada alternada con ambas piernas, variantes media y alta.
+Cada ataque tiene preparación, aceleración, extensión, impacto y recuperación. El brazo o pierna que golpea se dibuja delante del torso. Se conserva el daño base de F (2) y V (3); G usa 5, sin bonificación automática del antiguo combo.
+Hasta cuatro entradas normales pendientes: se reproducen en orden, con una recuperación corta. Mantener pulsado no repite el golpe. Los golpes recibidos cancelan la cola; al llenarse, nuevas pulsaciones se descartan.
+El ataque normal de Cofy usa la detección compartida de impacto en vez de la antigua geometría específica, que no correspondía a su rig actual.
+
+PRUEBAS
+Chromium: 28 diseños (incluidos trajes alternativos), 3 tipos de ataques por diseño y 4 variantes de impacto por tipo: 336 poses muestreadas y dibujadas, sin errores JS ni fallbacks en esta prueba. Secuencia de cinco entradas: las cinco se iniciaron en orden y la cola quedó vacía.
+No se realizaron nuevas pruebas con mandos físicos ni una partida online completa. Las animaciones son 2D articuladas originales, no animaciones ni sprites extraídos de Mortal Kombat 11.
+
+EJECUCIÓN
+Descomprime el ZIP. Windows: INICIAR_WINDOWS.bat. Alternativa: python -m pip install -r requirements.txt; python server.py. Abre http://localhost:8000. En Render, reemplaza los archivos de tu repositorio y despliega. Mantén la configuración de almacenamiento de cuentas de la V7.1.

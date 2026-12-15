@@ -1,0 +1,7 @@
+CABROFAIGHT V9.2 — PLATFORM ARENA / SKILL PACK
+
+Equipos: escenario Arcade neón con dos plataformas y piso principal, también hay plataformas en los otros mapas de equipos. Salta desde abajo para subir; abajo + salto para bajar. Los duelos conservan su mapa original. CPU y online comparten físicas.
+Técnica extra de cada luchador original: ABAJO + TÉCNICA A (S + Q + E para J1). Comparte la recarga de la técnica A. Para luchadores personalizados, elegirla en el menú de habilidades. Máximo dos técnicas de personajes distintos como antes. Daño nominal por técnica de hasta 10 puntos y ulti de hasta 20 fuera de historia; especial normal 12. La historia mantiene sus valores originales.
+Torta de Damian, corneta mejorada, Good Boy al ganar, Ollazo de Oyarzún (retira la olla durante la animación), ecuaciones de Cofy y 15 técnicas adicionales (una por luchador original).
+
+Pruebas locales: física de plataformas, combos V9.1, catálogo/recarga, cuenta con técnicas nuevas y salas de 2/3/4 por equipo. Navegación Chromium bloqueada por el entorno, no se verificó visualmente ni en Render. Mantener DATABASE_URL. Reemplazar archivos en repositorio existente, commit, push, desplegar en Render.

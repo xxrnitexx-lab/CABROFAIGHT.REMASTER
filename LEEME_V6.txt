@@ -1,0 +1,44 @@
+CABROFAIGHT V6 — RECONSTRUCCIÓN DE CAMPAÑA, RED SOCIAL, MANDOS Y REMASTERS
+
+INICIO
+  python -m pip install -r requirements.txt
+  python server.py
+  Abre http://localhost:8000 (no abrir index.html directamente).
+  Registra un usuario de CABROFAIGHT y guarda tu código de recuperación privado.
+
+RENDER / GITHUB
+  Conserva Dockerfile, server.py, accounts.py, requirements.txt y public/.
+  Para conservar cuentas tras reinicios/redeploy, monta almacenamiento persistente
+  en el servidor y define CABRO_DB=/ruta-del-disco/cabro.sqlite3. Sin un disco
+  persistente, SQLite puede perderse al recrear la instancia de Render. Usa una
+  sola instancia. SQLite está integrado en Python, no requiere otra dependencia.
+  Nunca subas la base de datos ni archivos de sesión a GitHub.
+
+CAMBIOS
+  Nuevo director de campaña basado en los bloques del guion oficial; 12 capítulos,
+  introducción individual, comunicación remota, objetivos, combates y checkpoints.
+  Se reutiliza el motor de combate, exploración y utilidades de render y efectos.
+  Los remasters se dibujan desde sus recursos nuevos en combate, no desde atlas V3;
+  también los trajes alternativos. JJC no tiene remaster. Rig corporal calculado
+  a partir de las imágenes entregadas; el resultado visual requiere validación.
+  Cuentas con SQLite, contraseña scrypt, cookies HttpOnly de 30 días, recuperación,
+  solicitudes de amistad, eliminación, bloqueo, invitaciones y salas públicas.
+  Gamepad API para Xbox, PlayStation y genéricos reconocidos por navegador; dos
+  mandos locales, remapeo y calibración de botones y ejes. Habilidad 1 = LB+RB;
+  habilidad 2 = LT+RT; ulti = Y+B. H se conserva como especial en teclado.
+  Música M1/M2 y chiptune original; paleta neón azul, cian, fucsia, violeta y lima.
+
+PRUEBAS Y LÍMITES
+  Sintaxis de todos los JS con Node y Python con py_compile. API probada: registro
+  de dos cuentas, persistencia de cookie durante peticiones, amistad, sincronización
+  de progreso y cierre de sesión. Chromium bloqueó la navegación local (política
+  del entorno); no se verificó la calidad visual ni mandos físicos. WebHID no
+  implementado; no se garantiza detección de todo mando genérico. Ranking no
+  activado: el combate online es host-authoritative y no verifica victorias en
+  servidor. Avatares personalizados, rangos, logros competitivos y campaña
+  multijugador aún no implementados. La campaña utiliza efectos genéricos para
+  varias acciones y no tiene todas las animaciones específicas del guion. Los
+  kits de habilidades nuevos siguen siendo aproximaciones de la revisión previa.
+  CABROCAR y equipos 2v2–4v4 siguen pendientes. No se han probado reconexiones
+  en navegador ni persistencia tras reiniciar Render. La base de datos solo
+  conserva datos si la ruta está en almacenamiento persistente.

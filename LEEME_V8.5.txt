@@ -1,0 +1,5 @@
+CABROFAIGHT V8.5
+- Plantilla base atlética para el creador.
+- Nueva opción de boca.
+- Guardado automático del luchador en la cuenta.
+- Carga automática del luchador al iniciar sesión.

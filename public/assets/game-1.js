@@ -113,7 +113,7 @@ function v7Spec(id){let kind=typeof v4CurrentKind==='function'?v4CurrentKind(id)
 const blank=()=>[0,0,0,0,0,0,0,0,0,0,0,0,0,0];
 // pose: 4 arm angles, 4 leg angles, torso tilt, horizontal shift, lift, roll, shoe angles.
 // Active fighting stance: raised hands, staggered feet, breathing and weight transfer.
-function neutral(id,t=0){const z=profiles[id]||profiles.matteo,k=finite(t)*z.rate,b=Math.sin(k),c=Math.cos(k),heavy=['oya','cofy','edgar'].includes(id),a=heavy?.65:1;return [.30+.045*b,2.68+.06*c,-.11+.045*c,2.80-.055*b,-.05-.022*b,.03+.02*b,.055+.022*b,-.035-.02*b,-.08+.03*c,2.1*b*a,2.0+2.0*b*a,0,.036,-.036];}
+function neutral(id,t=0){const z=profiles[id]||profiles.matteo,k=finite(t)*z.rate,b=Math.sin(k),c=Math.cos(k),heavy=['oya','cofy','edgar'].includes(id),a=heavy?.65:1;if(typeof mode!=='undefined'&&mode!=='story')return [.34+.105*b,2.68+.12*c,-.12+.09*c,2.80-.10*b,-.12-.055*b,.07+.05*b,.14+.055*b,-.075-.04*b,-.08+.065*c,3.7*b*a,3.2+3.0*b*a,0,.036,-.036];return [.30+.045*b,2.68+.06*c,-.11+.045*c,2.80-.055*b,-.05-.022*b,.03+.02*b,.055+.022*b,-.035-.02*b,-.08+.03*c,2.1*b*a,2.0+2.0*b*a,0,.036,-.036];}
 function poseFrom(base,changes){let q=base.slice();for(const [i,v] of Object.entries(changes||{}))if(Number.isFinite(v))q[+i]=v;return q;}
 function blend(a,b,t){return a.map((v,i)=>mix(v,b[i],t));}
 function poseTrack(p,keys){if(!Array.isArray(keys)||keys.length<2)return neutral('matteo');p=unit(p);let i=1;while(i<keys.length-1&&p>keys[i][0])i++;let a=keys[i-1],b=keys[i],d=b[0]-a[0];return blend(a[1],b[1],ease(d>0?(p-a[0])/d:1));}
@@ -145,7 +145,7 @@ function normalStrikePose(f,b){
  const foot=side?6:4,support=side?4:6;
  let prep,impact,follow,returnPose;
  if(kick){
-  const target=v%4<2?1.66:2.02;
+  const target=a.low?.88:v%4<2?1.66:2.02;
   prep=poseFrom(b,{[foot]:1.30,[foot+1]:-.58,[support]:-.12,[support+1]:.10,0:-.12,1:2.34,2:.36,3:2.48,8:.13,9:-5,10:air?3:0});
   impact=poseFrom(prep,{[foot]:target,[foot+1]:target+.05,[support]:-.08,[support+1]:.06,[12+side]:-(target-.15)*.75,8:.23,9:9,0:-.46,1:2.16,2:.22,3:2.62});
   follow=poseFrom(impact,{[foot]:target-.14,[foot+1]:target-.14,8:.14,9:6});
@@ -157,6 +157,7 @@ function normalStrikePose(f,b){
   follow=poseFrom(impact,{[arm]:target-.10,[arm+1]:hook?2.42:target+.22,8:heavy?-.13:-.06,9:heavy?8:4});
   returnPose=poseFrom(b,{[arm]:.34,[arm+1]:2.52,[other]:.12,[other+1]:2.56,8:-.01,9:2});
  }
+ if(a.low){for(let q of [prep,impact,follow,returnPose]){q[support]=.70;q[support+1]=-.63;q[8]=-.25;q[9]=8;q[10]=3;}prep[foot]=.75;prep[foot+1]=-.58;impact[foot]=.94;impact[foot+1]=.98;follow[foot]=.82;follow[foot+1]=.86;}
  if(air){for(let q of [prep,impact,follow,returnPose]){if(!kick){q[4]=-.50;q[5]=.48;q[6]=.72;q[7]=-.44;}else{q[support]=.46;q[support+1]=-.40;}q[10]=0;}}
  return poseTrack(p,[[0,start],[c*.35,prep],[c*.68,blend(prep,impact,.34)],[c,impact],[c+.035,impact],[c+(1-c)*.28,follow],[c+(1-c)*.65,returnPose],[1,b]]);
 }
@@ -194,15 +195,15 @@ function walkPose(f,base,r){const scale=r.base/r.h,cycle=finite(f.gait),d=finite
  let sw=Math.sin(cycle*2*Math.PI),cw=Math.cos(cycle*2*Math.PI);if(run){q[0]=.05+.88*sw*d;q[2]=.05-.88*sw*d;q[1]=2.42+.38*sw*d;q[3]=2.42-.38*sw*d;}else{q[0]=base[0]+.19*sw*d;q[2]=base[2]-.19*sw*d;q[1]=2.82+.13*sw*d;q[3]=2.92-.13*sw*d;}q[8]=(run?-.25:-.105)*d+.045*sw;q[9]=(run?4:2)*sw;q[10]=(run?4.5:2.0)*(1-cw*cw);return q;}
 function rawPose(f){let id=f.r?.id||'matteo',b=neutral(id,finite(f.animTime)),r=getRig(id,f.costume);if(f.lose||f.down>0){return poseFrom(b,{0:-.9,1:.2,2:.55,3:1.1,4:-.35,5:.4,6:.62,7:-.30,8:.1,9:0,10:0,11:-Math.PI/2,12:0,13:0});}
  if(f.win)return poseFrom(b,{0:-1.65,1:-2.75,2:1.9,3:2.75,8:0,10:Math.abs(Math.sin(finite(f.animTime)*6))*5});
- if(f.stun>0){let z=ease(unit(f.stun/.20));return blend(b,poseFrom(b,{0:-1.03,1:1.35,2:.17,3:1.45,8:.43,9:-18,4:-.83,5:.24,6:.70,7:-.40}),z);}
+ if(f.stun>0){let z=ease(unit(f.stun/.20));if(typeof mode!=='undefined'&&mode!=='story'){const reactions={block:f.crouch?{0:.82,1:3.05,2:.50,3:3.17,4:1.05,5:-1,6:1.10,7:-1.04,8:.13,9:-5}:{0:.82,1:3.05,2:.50,3:3.17,8:.20,9:-8},low:{0:.48,1:2.25,2:-.34,3:2.16,4:1.02,5:-.89,6:.42,7:-.25,8:-.30,9:-10},kick:{0:-.68,1:1.48,2:.30,3:1.92,4:-.55,5:.20,6:.55,7:-.27,8:.42,9:-16},heavy:{0:-1.03,1:1.35,2:.17,3:1.45,8:.49,9:-24,4:-.83,5:.24,6:.70,7:-.40},light:{0:.03,1:2.25,2:.25,3:2.48,8:.27,9:-11}};return blend(b,poseFrom(b,reactions[f.hitReaction]||reactions.light),z);}return blend(b,poseFrom(b,{0:-1.03,1:1.35,2:.17,3:1.45,8:.43,9:-18,4:-.83,5:.24,6:.70,7:-.40}),z);}
  if(f.attack)return attackPose(f,b);
  if(f.jumpPrep>0||f.landing>0){let z=f.jumpPrep>0?ease(1-f.jumpPrep/.065):ease(f.landing/.13);return blend(b,poseFrom(b,{4:.72,5:-.63,6:.82,7:-.70,8:-.22,9:-3,0:.35,1:2.9,2:.1,3:2.9}),z);}
- if(f.y>1||f.vy>0){let rise=unit((f.vy+590)/1180),tuck=Math.max(.05,Math.sin(Math.PI*rise));return poseFrom(b,{4:-.36-.40*tuck,5:.20+.64*tuck,6:.25+.87*tuck,7:-.20-.75*tuck,8:-.14+.16*(1-rise),0:.32+.33*tuck,1:2.78,2:.20-.40*tuck,3:2.85,12:.12,13:-.3*tuck});}
- if(f.crouch){let q=poseFrom(b,{4:1.17,5:-1.09,6:1.28,7:-1.17,8:-.25,9:-5,0:.36,1:2.57,2:.88,3:2.78});return q;}
+ if((typeof mode!=='undefined'&&mode==='team'&&typeof teamGrounded==='function')?!teamGrounded(f):f.y>1||f.vy>0){let rise=unit((f.vy+590)/1180),tuck=Math.max(.05,Math.sin(Math.PI*rise));return poseFrom(b,{4:-.36-.40*tuck,5:.20+.64*tuck,6:.25+.87*tuck,7:-.20-.75*tuck,8:-.14+.16*(1-rise),0:.32+.33*tuck,1:2.78,2:.20-.40*tuck,3:2.85,12:.12,13:-.3*tuck});}
+ if(f.crouch){let q=poseFrom(b,{4:1.17,5:-1.09,6:1.28,7:-1.17,8:-.25,9:-5,0:.36,1:2.57,2:.88,3:2.78});if(f.guard&&typeof mode!=='undefined'&&mode!=='story')q=poseFrom(q,{0:.82,1:3.05,2:.50,3:3.17,8:.12});return q;}
  if(f.guard)return poseFrom(b,{0:.82,1:3.05,2:.50,3:3.17,4:-.13,5:.10,6:.15,7:-.10,8:.12,9:-6});
  if(f.walk&&r)return walkPose(f,b,r);return b;
 }
-function animState(f){return f.lose||f.down>0?'down':f.win?'win':f.stun>0?'stun':f.attack?f.attack:f.jumpPrep>0?'jumpPrep':f.landing>0?'landing':f.y>1||f.vy>0?'air':f.crouch?'crouch':f.guard?'guard':f.walk?(f.run?'run':'walk'):'idle';}
+function animState(f){return f.lose||f.down>0?'down':f.win?'win':f.stun>0?'stun':f.attack?f.attack:f.jumpPrep>0?'jumpPrep':f.landing>0?'landing':((typeof mode!=='undefined'&&mode==='team'&&typeof teamGrounded==='function')?!teamGrounded(f):f.y>1||f.vy>0)?'air':f.crouch?'crouch':f.guard?'guard':f.walk?(f.run?'run':'walk'):'idle';}
 function advanceVisual(f,dt){if(!f?.r)return;f.animTime=finite(f.animTime)+dt;let target=rawPose(f),state=animState(f);if(f.visualState!==state){f.poseFrom=f.visual?.slice()||target.slice();f.poseAge=0;f.visualState=state;}f.poseAge=finite(f.poseAge)+dt;let duration=state==='down'?.16:state==='stun'?.045:typeof state==='object'?.052:state==='idle'?.10:.085;let q=f.attack?target:blend(f.poseFrom||target,target,ease(f.poseAge/duration));f.visual=q.map((v,i)=>finite(v,target[i]));}
 function motion(f){let b=neutral(f?.r?.id,0),v=f?.visual||rawPose(f);v=v.map((n,i)=>finite(n,b[i]));return {arms:[v.slice(0,2),v.slice(2,4)],legs:[v.slice(4,6),v.slice(6,8)],lean:limit(v[8],-.58,.58),dx:limit(v[9],-32,32),bob:limit(v[10],0,45),roll:limit(v[11],-Math.PI*2,Math.PI*2),feet:[v[12],v[13]]};}
 function fallbackSprite(f,q){if(!g||!f?.r)return false;rigStats.fallbacks++;let im=images[f.r.id+'-combat'];if(!hasImage(im))im=images[f.r.id+'-front'];if(!hasImage(im))im=images[f.r.id+'-fight'];let h=fighterHeight(f.r.id);g.save();try{g.translate(finite(q?.dx),-finite(q?.bob));if(hasImage(im)){let w=h*im.naturalWidth/im.naturalHeight;g.imageSmoothingEnabled=true;if(f.down>0||f.lose){g.translate(0,-w/2);g.rotate(-Math.PI/2);g.drawImage(im,-w/2,-h/2,w,h);}else g.drawImage(im,-w/2,-h,w,h);}else{g.fillStyle=f.r.color||'#a8b3c6';g.fillRect(-22,-110,44,110);g.fillStyle='#202634';g.fillRect(-18,-145,36,32);}return true;}catch{return false}finally{g.restore();}}

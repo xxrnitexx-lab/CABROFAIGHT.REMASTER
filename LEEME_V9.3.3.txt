@@ -1,0 +1,4 @@
+CABROFAIGHT V9.3.3 — CINEMATIC AUDIO
+Parche acumulativo sobre V9.2 o posterior. Descomprimir en la raíz del repositorio, reemplazar, commit/push y desplegar. No cambiar DATABASE_URL.
+Cofy: música suministrada por el usuario desde 00:13, volumen 50%, desde Pitágoras hasta Clase terminada. Explosión sintetizada al iniciar la onda (t=1.85 de la toma wave). Simio: música desde 00:13 al transformarse; nuevo punto musical 00:28 al activar la ulti, para enfatizar la caída. Se respetan pausa y controles de sonido/música. No cambia el daño ni el progreso.
+El archivo de violín es un fragmento del audio suministrado por el usuario. Verificar permisos de publicación de la grabación antes de distribuir el juego públicamente.

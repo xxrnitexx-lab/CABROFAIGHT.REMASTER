@@ -1,0 +1,7 @@
+CABROFAIGHT V7.4 — COMBAT REFINEMENT
+
+Brazos reconstruidos: articulaciones con anclaje compartido, texturas continuas de antebrazo y puño, guardia ajustada. 31 diseños (62 brazos). Se conservan los controles, música, menú y funciones de V7.3.
+
+Pruebas locales en Chromium: 2316 poses muestreadas, 941 fotogramas de una partida con teclado, cero errores JS/render en estas pruebas. Grabación real sin audio. No se volvieron a probar mandos físicos ni online.
+
+Ejecuta INICIAR_WINDOWS.bat o python server.py (instala antes requirements.txt). Abre http://localhost:8000. Para actualizar Render, sustituye los archivos y conserva la base de datos externa/persistente si existe.

@@ -1,0 +1,7 @@
+CABROFAIGHT V8.6 — ANATOMÍA
+
+Se redibuja el luchador personalizado con curvas continuas, articulaciones sin separaciones y sombreado muscular. La plantilla inicial tiene ropa gris, cabeza rapada y rasgos aún sin definir. Se conservan los controles de personalización, los 13 trajes alternativos, el autoguardado y la sesión persistente. El lector admite diseños V8.4 sin el campo boca.
+
+Pruebas locales: renderer aislado en Chromium, tests/avatar_v84.py y tests/online_v83.py. No se verificó la interfaz completa ni la conexión real de Render con Neon.
+
+Actualizar: copiar el contenido del ZIP sobre el repositorio actual (conservar .git), commit y push origin; desplegar en el mismo servicio de Render. Mantener DATABASE_URL en Environment. No subir credenciales al repositorio.

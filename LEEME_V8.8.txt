@@ -1,0 +1,10 @@
+CABROFAIGHT REMASTER V8.8 — STREETWEAR & SOCIAL
+
+- El personaje de la cuenta puede seleccionarse en combate rápido, CPU, entrenamiento, dos jugadores local, torneo y 2P online. No se incorpora a historia. En 2P local ambos jugadores pueden usar el personaje de la cuenta iniciada.
+- En CABROCAR el luchador de la cuenta aparece como piloto en sala y HUD; se mantiene el control del vehículo, sin nuevas habilidades de carrera.
+- Las invitaciones de combate 2P aparecen en una notificación arriba a la derecha. Consulta periódica cada 2,5 segundos mientras el juego está conectado. Unirse valida la invitación y la sala en servidor; rechazar elimina la invitación. Si hay una partida en curso, se solicita confirmación antes de abandonarla.
+- Streetwear: 5 prendas superiores, 4 pantalones, 3 calzados, 4 gorras/gorros, 3 cadenas; conserva el vestuario anterior y el arsenal V8.7. Los personajes antiguos reciben el nuevo campo chain=none sin perder datos.
+- Mantén DATABASE_URL en Render. No hay que crear otra base de datos ni alterar sus tablas: las prendas se guardan en el JSON existente de custom_fighters.appearance.
+- Actualizar el repositorio existente, Commit, Push origin, Deploy latest commit. No incluir .env, claves ni archivos SQLite.
+
+Pruebas: API local, sesiones, invitaciones, persistencia, selección online, CABROCAR; Chromium aislado con API simulada: selección de los cinco modos locales, rondas, continuación de torneo, exclusión de historia y aviso. No se verificó un despliegue real de Render/Neon ni las partidas completas de extremo a extremo.

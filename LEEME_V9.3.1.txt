@@ -1,0 +1,7 @@
+CABROFAIGHT V9.3.1 — SIMIO Y JEFES ARTICULADOS
+
+Actualización acumulativa para V9.2 o V9.3. Descomprimir en la raíz del repositorio y reemplazar los archivos. No eliminar .git ni modificar DATABASE_URL.
+
+Simio gorila usa el sprite de referencia suministrado, con fondo transparente y partes articuladas. Titán y Vertex usan sus texturas originales articuladas. La forma gorila conserva el estado narrativo de V9.3 y el punto de control. No se modifican las reglas de combate ni el esquema de datos.
+
+Prueba: carga de los 3 rigs, capítulo 5 antes y después de la transformación, desplazamiento, patada, especial y combo del titán, sin errores JavaScript en Chromium con recursos locales. No se ha probado el despliegue real de Render ni todos los capítulos.

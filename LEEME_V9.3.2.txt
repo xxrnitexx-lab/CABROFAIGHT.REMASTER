@@ -1,0 +1,6 @@
+CABROFAIGHT — V9.3.2 / PORTAL TEMPORAL + PARKOUR
+Actualización acumulativa sobre V9.2 (incluye V9.3 y V9.3.1). Descomprimir sobre la raíz del repositorio, respetando public/assets. No borrar .git ni modificar DATABASE_URL.
+Historia: 12 capítulos; el punto de control edición 93 permanece compatible. Si estás en medio de la escena 7, conviene repetir ese capítulo para ver los nuevos diálogos completos.
+Simio gorila (solo historia): Q+E Zarpazo sísmico 10; R+T Salto alfa 10; H Rugido ancestral 15; J Furia del titán primordial 26 de daño nominal, requiere 100 de energía, puede bloquearse o fallar. Simio base no cambia.
+Exploración: A/D, W (salto), Shift (correr), E (interactuar). En móvil usar las teclas táctiles. Los huecos y láseres restan intentos, los puntos de control recuperan la posición. Las interacciones duran un instante y muestran su efecto. Los chips son coleccionables opcionales dentro de la misión, sin premio persistente.
+Pruebas: sintaxis JS y prueba aislada de Chromium con recursos parciales; rescate, salto, escena del portal y 26 de daño de la ulti sin defensa. No se probaron las rutas completas, todos los capítulos ni Render.

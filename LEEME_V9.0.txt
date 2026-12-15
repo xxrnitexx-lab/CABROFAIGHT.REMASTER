@@ -1,0 +1,11 @@
+CABROFAIGHT REMASTER V9.0 — MOBILE & ONLINE FIX
+
+- Al iniciar el combate 1 vs 1 o por equipos se cierran los menús superpuestos. Una respuesta de invitación atrasada no puede reabrir el menú AMIGOS. Se descarta el inicio repetido del mismo combate.
+- Barra de pausa, controles y salida encima de la arena. En celular, controles de movimiento/defensa a la izquierda y ataques a la derecha, con posiciones independientes para cada pulgar. Se añade correr a los duelos. Se envían movimientos táctiles al servidor al pulsar y soltar; se limpian al perder foco.
+- Se solicita pantalla completa y orientación horizontal al iniciar/estar listo, si el navegador lo permite. Botón Horizontal y aviso para rotar manualmente cuando el navegador no admite orientación bloqueada. Instagram y otros navegadores integrados pueden limitar estas funciones; abrir en el navegador principal es una alternativa.
+- En línea se conserva la pausa deshabilitada para no detener unilateralmente a los rivales.
+- Conserva Neon/DATABASE_URL, personajes, trajes, habilidades, equipos y CABROCAR de V8.9.
+
+PUBLICACIÓN: Descomprime, copia todo en el repositorio existente CABROFAIGHT.REMASTER sin borrar .git, commit y push. Despliega el último commit en el mismo servicio de Render. No hace falta cambiar DATABASE_URL ni el enlace.
+
+PRUEBAS: online_v83.py, online_v88.py y teams_v89.py pasaron en servidor local. Chromium aislado (HTML/JS/CSS del juego, imágenes locales incorporadas y respuestas API simuladas): distribución 844x390, aviso vertical, respuesta de invitación atrasada con inicio de partida, inicio 4 vs 4 CPU, sin errores JS observados. No se probó el giro físico en un teléfono real ni partidas reales en Render; el navegador del entorno bloqueó la navegación directa al servidor local.

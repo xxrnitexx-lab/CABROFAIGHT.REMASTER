@@ -49,10 +49,10 @@ for(const c of [ink79Layer,ink79Mask])c.width=c.height=ink79Size;
 const ink79Ctx=ink79Layer.getContext('2d'),ink79M=ink79Mask.getContext('2d');
 const ink79Stats={frames:0};
 drawArticulated=function(f,q){if(!g||!f?.r||!q)return false;const pack=motion73Load(f.r.id,f.costume);if(!pack)return old73DrawArticulated(f,q);if(!pack.ready){motion73Stats.missing++;return false;}
- const r=pack.data,layout=motion73Layout(f,q,r),s=r.base/r.h;if(!Number.isFinite(layout.bottom))throw Error('Anclaje inválido '+f.r.id);
+ const r=pack.data,layout=motion73Layout(f,q,r),s=r.base/r.h;const texture=typeof v92Potless==='function'?v92Potless(f,pack.im):pack.im;if(!Number.isFinite(layout.bottom))throw Error('Anclaje inválido '+f.r.id);
  const c=ink79Ctx;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,ink79Size,ink79Size);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
  c.save();try{c.translate(ink79X,ink79Y);c.scale(ink79Scale,ink79Scale);c.translate(q.dx,-q.bob-layout.bottom*s);c.scale(s,s);c.rotate(q.roll);
- for(const p of layout.parts){if(p.mesh){motion76Mesh(pack.im,p,c);continue;}c.save();c.translate(p.pos.x,p.pos.y);c.rotate(p.theta);c.scale(p.scaleX||1,p.scaleY||1);const [sx,sy,sw,sh]=p.part.rect,[bx,by]=p.part.bounds;c.drawImage(pack.im,sx,sy,sw,sh,bx-p.source.x,by-p.source.y,p.part.bounds[2]-bx,p.part.bounds[3]-by);c.restore();}
+ for(const p of layout.parts){if(p.mesh){motion76Mesh(texture,p,c);continue;}c.save();c.translate(p.pos.x,p.pos.y);c.rotate(p.theta);c.scale(p.scaleX||1,p.scaleY||1);const [sx,sy,sw,sh]=p.part.rect,[bx,by]=p.part.bounds;c.drawImage(texture,sx,sy,sw,sh,bx-p.source.x,by-p.source.y,p.part.bounds[2]-bx,p.part.bounds[3]-by);c.restore();}
  }finally{c.restore();}
  const m=ink79M;m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='source-over';m.clearRect(0,0,ink79Size,ink79Size);m.drawImage(ink79Layer,0,0);m.globalCompositeOperation='source-in';m.fillStyle='#1a1722';m.fillRect(0,0,ink79Size,ink79Size);m.globalCompositeOperation='source-over';
  const x=-ink79X/ink79Scale,y=-ink79Y/ink79Scale,size=ink79Size/ink79Scale;

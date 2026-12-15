@@ -23,7 +23,7 @@ async def recv(w,kind):
  raise RuntimeError(kind)
 def start():return subprocess.Popen([sys.executable,'server.py'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 async def main():
- p=start(); a1=dict(DEFAULT,name='Luchador Uno',height=190,shirt='cofy',techA='robles:0',techB='edgar:1',specialSource='chamo',ultiSource='simio');a2=dict(DEFAULT,name='Luchador Dos',skin='deep',pants='damian',hair='long',techA='cofy:1',techB='mati:0',specialSource='jaque',ultiSource='edgar')
+ p=start(); a1=dict(DEFAULT,name='Luchador Uno',height=190,shirt='cofy',techA='robles:1',techB='edgar:2',specialSource='chamo',ultiSource='simio');a2=dict(DEFAULT,name='Luchador Dos',skin='deep',pants='damian',hair='long',techA='cofy:1',techB='mati:0',specialSource='jaque',ultiSource='edgar')
  try:
   async with aiohttp.ClientSession(cookie_jar=CookieJar(unsafe=True)) as a,aiohttp.ClientSession(cookie_jar=CookieJar(unsafe=True)) as b,aiohttp.ClientSession() as guest:
    await wait(a)
@@ -33,7 +33,7 @@ async def main():
     async with s.get(BASE+'/api/avatar') as r:assert (await r.json())['avatar'] is None
     async with s.post(BASE+'/api/avatar',json={'avatar':dict(d,height=500)}) as r:assert r.status==400
     async with s.post(BASE+'/api/avatar',json={'avatar':dict(d,techA='cofy:0',techB='cofy:1')}) as r:assert r.status==400
-    async with s.post(BASE+'/api/avatar',json={'avatar':dict(d,techA='robles:1')}) as r:assert r.status==400
+    async with s.post(BASE+'/api/avatar',json={'avatar':dict(d,techA='robles:2')}) as r:assert r.status==400
     async with s.post(BASE+'/api/avatar',json={'avatar':dict(d,ultiSource='vertex')}) as r:assert r.status==400
     async with s.post(BASE+'/api/avatar',json={'avatar':d}) as r:assert (await r.json())['avatar']==d
    p.terminate();p.wait();p=start();await wait(a)

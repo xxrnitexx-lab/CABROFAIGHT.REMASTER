@@ -1,0 +1,30 @@
+CABROFAIGHT V7 — NEON NETWORK
+
+INSTALACIÓN LOCAL
+1. Extrae el ZIP completo.
+2. En la carpeta que contiene server.py: python -m pip install -r requirements.txt
+3. Ejecuta python server.py y abre http://localhost:8000.
+No abras directamente index.html: la autenticación y las salas requieren el servidor.
+
+PUBLICACIÓN EN RENDER
+Actualiza el repositorio con TODOS los archivos de este ZIP (conserva tu .git si ya existe).
+Usa Dockerfile o Python con build command pip install -r requirements.txt y start command python server.py.
+Configura almacenamiento persistente y CABRO_DB apuntando a una ruta dentro del disco persistente.
+Si ya tienes una base de datos V6, conserva esa misma ruta; no borres ni reemplaces la base.
+Sin almacenamiento persistente, un reinicio/despliegue puede eliminar cuentas y amigos.
+Después del despliegue, recarga la página con Ctrl+F5 si ves una versión anterior.
+
+CAMBIOS
+- Logo arcade neón, inicio sin fila de luchadores, botones Mi perfil y Amigos visibles.
+- Registro con nombre de jugador y contraseña, sin correo. Sesión HTTP-only persistente hasta 180 días, renovada con el uso; recuperación mediante código privado.
+- Amigos: solicitudes, aceptación, eliminación, bloqueos, invitaciones, guardado de progreso con servidor.
+- 12 salas 2P predefinidas: libre, esperando rival, llena, en combate. Se mantienen salas privadas con código.
+- Rig del diseño frontal remasterizado, calibración por diseño y traje, transiciones de pose, caminata y carrera distintas (Shift + movimiento para J1), salto, ataques, defensa y estados de combate.
+- Alturas objetivo en unidades del canvas: estándar 230; Oya y Simio 207; Cofy y Edgar 252. El movimiento puede cambiar la altura aparente según la pose.
+- M1/M2 y la campaña V6 conservados. Gamepad API conservada.
+
+VALIDACIÓN
+- Sintaxis JS y Python comprobada. Prueba del cliente en Chromium con HTML, scripts e imágenes reales inyectados y peticiones HTTP conectadas al servidor local; no navegación directa al sitio publicado.
+- Registro desde interfaz, menú, perfil y 12 salas visibles; rigs de los 17 diseños principales disponibles y 13 alternativos construidos. Se inspeccionó una captura de combate y poses de caminar/correr/saltar/golpear. No se certifica calidad visual de cada movimiento ni animaciones artesanales para todos los ataques.
+- Dos sesiones HTTP independientes: registro, recuperación de sesión, solicitud/aceptación de amistad, ocupación de sala, invitación, entrada por WebSocket, selección y comienzo, liberación de la sala.
+- No se ha publicado en Render ni probado mandos físicos. Las funciones pendientes de V6 (CABROCAR, equipos, campaña multijugador, ranking competitivo y cinemáticas únicas completas) no forman parte de esta corrección. Las habilidades nuevas aún requieren revisión exacta frente a los TXT. No se ha cambiado el cálculo porcentual de vida del motor.

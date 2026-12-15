@@ -1,0 +1,10 @@
+CABROFAIGHT REMASTER V8.9 — TEAM BATTLE / NAVIDAD
+
+NUEVO: menú principal > Batalla por equipos. 2v2, 3v3 o 4v4.
+CPU: controla un luchador; el resto (aliados y rivales) son CPU. Elige todos los luchadores, trajes, mapa y dificultad. Tu luchador personalizado es seleccionable para tu puesto si tienes uno guardado.
+Online: crea una sala, elige mapa y tamaño, comparte código o invita amigos. Cada jugador tiene su propia cuenta y dispositivo. Los equipos pueden elegirse al entrar. Se inicia al llenar todos los puestos y marcar listo. Los ataques se dirigen al enemigo más cercano, sin fuego amigo. Se gana por eliminar al otro equipo o sumar más vida al final de 120 segundos. Se puede repetir en la misma sala. Una desconexión breve pausa el combate y reserva el puesto durante 90 segundos; si el anfitrión recarga o un jugador abandona, se vuelve a la sala.
+Escenario Salón navideño: imagen suministrada por el usuario; seleccionable en equipos y combates locales; también entra en la rotación de escenarios online 1v1. No altera la historia.
+
+PUBLICACIÓN: sustituir los archivos de la V8.8 en el mismo repositorio GitHub, incluyendo teams.py (nuevo), Dockerfile y public/assets. Commit to main > Push origin. Render > Manual Deploy > Deploy latest commit. Mantener DATABASE_URL existente, no hay migración adicional. No subir contraseñas ni borrar .git.
+
+PRUEBAS: servidor local SQLite con 4, 6 y 8 sesiones y WebSockets, inicio, mensajes de entrada, estado, reconexión y revancha; invitaciones; prueba aislada Chromium de CPU 2v2/3v3/4v4, movimiento, daño, imagen navideña. Pendiente probar en Render con 8 navegadores reales, PostgreSQL y medir latencia. El multijugador usa simulación en el anfitrión (como 1v1), no es un sistema competitivo con autoridad completa del servidor. Las salas son temporales en memoria; reiniciar Render las elimina, no elimina las cuentas Neon.

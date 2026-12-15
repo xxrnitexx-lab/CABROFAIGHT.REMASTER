@@ -1,0 +1,17 @@
+CABROFAIGHT V7.6 — CONTINUIDAD CORPORAL
+Base: V7.5. Cambios de esta revisión exclusivamente visuales y de animación.
+- 31 conjuntos de texturas de combate: malla continua para cada brazo y pierna, sin círculos de unión.
+- Cintura y entrepierna compartidas, reconstrucción de franjas del pantalón de Matteo y Alexis.
+- Postura neutra más cerrada; apertura limitada en técnicas que no exigen una patada.
+- Delineado, sombras anatómicas suaves y puños integrados en el antebrazo.
+- Conserva diseños, alturas, controles, música, cuentas, amigos, modo invitado y salas de la versión base.
+
+PRUEBAS DE ESTA EDICIÓN (Chromium)
+- 31 paquetes gráficos cargados.
+- 1086 poses en prueba de conectividad de la silueta: ninguna componente separada significativa (umbral de área y proporción); peor proporción de píxeles en la componente principal: 99.876%.
+- 2316 fotogramas muestreados en distintas animaciones, sin poses estáticas inesperadas ni errores detectados.
+- 942 fotogramas registrados con entradas reales de teclado, incluyendo carrera, salto, guardia, cinco golpes encadenados, técnicas, especial y ulti.
+- No se realizaron nuevas pruebas de red, de mandos físicos ni pruebas visuales exhaustivas para todas las combinaciones.
+
+PARA PUBLICAR
+Descomprime el proyecto, sustituye los archivos del repositorio GitHub, realiza commit y push. Despliega en el Web Service existente de Render. No borres la base de datos persistente de cuentas. Para probar localmente ejecuta INICIAR_WINDOWS.bat o instala requirements.txt y ejecuta python server.py. Revisa LEEME_V7.1.txt y las instrucciones anteriores del servidor para la configuración.

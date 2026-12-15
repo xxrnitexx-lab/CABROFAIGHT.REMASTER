@@ -1,0 +1,8 @@
+CABROFAIGHT V7.9 — DELINEADO CORPORAL
+Actualización de la V7.8 centrada en la continuidad del contorno, sin cambios a controles, daño, modos, cuentas ni música.
+- Tinta de contorno sobre la silueta compuesta completa, con texturas separadas por traje.
+- Contornos laterales de brazos y piernas reforzados en 31 diseños.
+- Reparación de los tramos de muslo estrechos y anclaje de los muslos en la pelvis (especialmente Joaquín y Edgar).
+- Corrección de las marcas negras espurias de muñeca y mano de Joaquín, sin agrandar los puños.
+- Versionado de los scripts de render para evitar cache de versiones previas.
+Pruebas: 662 renders de poses en Chromium en 31 diseños, sin excepciones detectadas. Capturas de Joaquín y Edgar en guardia y durante técnica. No garantiza perfección estética en cada pose ni rendimiento en todos los equipos. No se repitieron pruebas de mandos ni partidas online.

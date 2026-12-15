@@ -1,0 +1,23 @@
+CABROFAIGHT V7.3 — MOTION REBUILD
+
+CORRECCIÓN PRINCIPAL
+El render anterior podía volver a una pose estática cuando fallaba la reconstrucción del rig. En esta versión los 31 conjuntos de texturas articuladas se preparan antes de distribuir el juego. Para los personajes conocidos no se necesita leer los píxeles del Canvas en combate ni se recurre a la antigua pose fija. Si un recurso no carga se indica explícitamente.
+
+ANIMACIONES
+- Guardia inicial animada, desplazamiento hacia adelante y atrás, carrera, preparación del salto, vuelo, aterrizaje, defensa, agachado, reacción al golpe, caída y victoria.
+- F, G y V con variantes de brazos o piernas, preparación, contacto y recuperación. Cola corta de ataques. Técnicas, especiales y ultis con poses en movimiento. Se sincronizan los impactos múltiples de Matteo y Simio con sus ultis.
+- Se conservan las proporciones de V7.1 y los diseños remasterizados y alternativos.
+- Texturas con transparencia corregida, incluida la separación entre las piernas de Matteo.
+- HUD nuevo con colores cian, fucsia y verde neón, y mensajes de fin de ronda y partida renovados.
+
+PRUEBAS
+Ver PRUEBAS_V7.3.txt: 2316 muestras visuales y una partida de entrenamiento con entradas reales de teclado (943 fotogramas registrados). Se bloqueó deliberadamente getImageData para comprobar que el nuevo render no dependiera de él. No se detectaron errores de página, recursos fallidos ni retorno al sprite fijo en estas pruebas. No garantiza ausencia de errores en todos los equipos. La prueba de Chromium se realizó con los scripts y recursos del proyecto cargados en un documento de prueba, no desde el sitio desplegado en Render.
+
+CONTROLES
+WASD, Shift + movimiento para correr, F jab, G cruzado, V patada, B defensa, Q+E / R+T técnicas, H especial, J ulti. Se conservan los controles y opciones anteriores.
+
+INSTALACIÓN
+Descomprimir, ejecutar INICIAR_WINDOWS.bat o instalar requirements.txt y ejecutar python server.py. Abrir http://localhost:8000. Para Render, actualizar el repositorio completo, especialmente public/assets/motion73/ y los nuevos scripts. Mantener configuración de base de datos y almacenamiento persistente. Recargar con Ctrl+F5 tras desplegar.
+
+LIMITACIONES
+Animación 2D articulada original; no utiliza animaciones ni sprites de Mortal Kombat 11. Algunas habilidades comparten patrones corporales adaptados. No se repitieron pruebas completas de cuentas, multijugador online o mandos físicos en esta revisión. Se mantienen sus sistemas anteriores. CABROCAR, equipos y campaña multijugador siguen pendientes.

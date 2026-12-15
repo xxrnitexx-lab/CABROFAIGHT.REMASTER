@@ -1,0 +1,10 @@
+CABROFAIGHT V7.1 — MODO INVITADO
+
+- El menú funciona sin cuenta ni conexión al servidor de cuentas.
+- CONTINUAR OFFLINE aparece en el menú y en el formulario de cuenta.
+- Historia, entrenamiento, combate rápido, CPU, torneo y dos jugadores locales siguen disponibles.
+- Online, perfil y amigos requieren una sesión válida.
+- Si existe una sesión válida, se restaura automáticamente al entrar; si falla, el menú no se bloquea.
+- El progreso de invitado se guarda en el navegador, separado del progreso de la cuenta. No se transfiere automáticamente al crear cuenta. Se conserva la copia local anterior como punto de partida del invitado si existe.
+- Para ejecutar localmente: python -m pip install -r requirements.txt y python server.py. Abrir http://localhost:8000. No es necesario iniciar sesión. Para probar sin red, el servidor local sigue sirviendo los archivos del juego. La versión web no incluye instalación PWA ni caché offline completa.
+- Para Render, reemplazar los archivos de la versión anterior y desplegar. Mantener la ruta de la base de datos.

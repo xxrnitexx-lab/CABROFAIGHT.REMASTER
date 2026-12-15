@@ -1,0 +1,39 @@
+CABROFAIGHT REMASTER V8.4 — MI LUCHADOR
+Basado en V8.3 ONLINE PERSISTENTE. Conserva el juego y sus recursos originales.
+
+NOVEDADES
+- Botón MI LUCHADOR junto al perfil de la cuenta.
+- Un luchador editable por cuenta, con nombre, altura, peso, músculo, 6 formas de ojos,
+  6 colores de ojos, 5 narices, 8 peinados, 6 colores de cabello, 6 tonos de piel,
+  4 orejas, 5 cejas y accesorios de Cofy/Oya.
+- 13 vestuarios alternativos originales de referencia; partes superior, inferior y calzado
+  combinables. Se adaptan las texturas originales a un cuerpo articulado de nuevo diseño;
+  no son una reproducción idéntica de los sprites originales.
+- Vista previa, aleatorización, guardado, entrenamiento y combate vs CPU desde el creador.
+- El personaje guardado aparece en la selección 2P ONLINE. Dos jugadores pueden elegir sus
+  propios avatares simultáneamente; el servidor toma el diseño de la cuenta, no del cliente.
+- La apariencia es cosmética. El luchador usa el conjunto de movimientos de Matteo; no
+  cambia daño, velocidad ni alcance con altura, peso o musculatura. No se incorpora a la
+  campaña ni al torneo ni a la selección local 2P de esta versión.
+- Tabla custom_fighters creada automáticamente de forma no destructiva al iniciar el servidor.
+  El guardado requiere una cuenta y DATABASE_URL en Render. No compartir esta variable.
+
+RENDER — MISMO ENLACE
+1. Si aún no lo hiciste, Render > CABROFAIGHT.REMASTER > Environment: DATABASE_URL = cadena
+   PostgreSQL completa de tu base Neon (production / neondb). Guarda el valor como secreto.
+2. Descomprime este ZIP COMPLETO. En GitHub Desktop, Repository > Show in Explorer.
+3. Copia el contenido del ZIP a la raíz del repositorio, acepta reemplazos. No borres .git.
+   Verifica public/assets/avatar/ y avatars.py junto a accounts.py y Dockerfile.
+4. Commit to main y Push origin. En el mismo servicio de Render, Manual Deploy > Deploy latest commit.
+   Si la compilación usa un caché antiguo, Clear build cache & deploy.
+5. Abre https://cabrofaight-remaster.onrender.com/ y registra o inicia sesión. En MI LUCHADOR,
+   modifica y guarda. Recarga para comprobar el guardado. Prueba con otra cuenta en Sala 7.
+
+PRUEBAS
+- Python: compilación, API de cuenta, validación de avatar, aislamiento de cuentas, persistencia
+  tras reinicio con SQLite, dos avatares en sala, selección de servidor y start: PASS.
+- Pruebas de regresión V8.3: sesiones, amigos, sala 7, trajes, reconexión, revancha: PASS.
+- Simulaciones CABROCAR: PASS.
+- JavaScript: sintaxis y prueba aislada Chromium de menú, guardado simulado y entrenamiento: PASS.
+- No se verificó el juego con dos navegadores conectados por WebSocket ni el despliegue real en
+  Render/PostgreSQL. Chromium bloqueó el acceso directo al servidor local del entorno de prueba.
