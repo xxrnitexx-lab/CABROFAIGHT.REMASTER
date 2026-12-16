@@ -11,6 +11,9 @@ CREATE TABLE IF NOT EXISTS friends(a TEXT REFERENCES users(id), b TEXT REFERENCE
 CREATE TABLE IF NOT EXISTS blocks(src TEXT REFERENCES users(id), dst TEXT REFERENCES users(id), PRIMARY KEY(src,dst));
 CREATE TABLE IF NOT EXISTS invites(id TEXT PRIMARY KEY, src TEXT, dst TEXT, code TEXT, expires INTEGER);
 '''); db.execute('CREATE UNIQUE INDEX IF NOT EXISTS users_name_fold ON users(lower(name))'); db.commit()
+# Private messages: friends only, bounded message size, durable storage.
+db.execute("CREATE TABLE IF NOT EXISTS chat_messages(id TEXT PRIMARY KEY, src TEXT NOT NULL REFERENCES users(id), dst TEXT NOT NULL REFERENCES users(id), body TEXT NOT NULL, sent BIGINT NOT NULL, read_at BIGINT DEFAULT 0)")
+db.execute("CREATE INDEX IF NOT EXISTS chat_messages_pair ON chat_messages(src,dst,sent)");db.commit()
 from avatars import get_avatar, save_avatar
 TTL=60*60*24*180; attempts={}; COOKIE='cabro_session'
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
@@ -80,6 +83,22 @@ async def api(req):
  if action=='invitations' and method=='GET':
   inv=db.execute('SELECT i.id,i.code,u.name FROM invites i JOIN users u ON u.id=i.src WHERE i.dst=? AND i.expires>?',(uid,now)).fetchall()
   return result({'invites':[dict(r) for r in inv]})
+ if action=='chat-unread' and method=='GET':
+  rows=db.execute('SELECT u.id,u.name, COUNT(*) AS count FROM chat_messages m JOIN users u ON u.id=m.src WHERE m.dst=? AND m.read_at=0 GROUP BY u.id,u.name',(uid,)).fetchall()
+  return result({'unread':[{'name':r['name'],'count':r['count']} for r in rows if friend(uid,r['id']) and not blocked(uid,r['id'])]})
+ if action in ('chat-read','chat-send') and method=='POST':
+  name=d.get('name'); other=db.execute('SELECT id,name FROM users WHERE lower(name)=lower(?)',(name,)).fetchone() if isinstance(name,str) else None
+  if not other or other['id']==uid or blocked(uid,other['id']) or not friend(uid,other['id']):return err('Chat disponible solo entre amigos.',403)
+  oid=other['id']; stamp=int(time.time()*1000)
+  if action=='chat-send':
+   body=d.get('body'); body=body.strip() if isinstance(body,str) else ''
+   if not body or len(body)>500:return err('Escribe entre 1 y 500 caracteres.')
+   rate=db.execute('SELECT COUNT(*) AS n FROM chat_messages WHERE src=? AND sent>?',(uid,stamp-10000)).fetchone()['n']
+   if rate>=8:return err('Espera antes de enviar más mensajes.',429)
+   mid=secrets.token_hex(16);db.execute('INSERT INTO chat_messages(id,src,dst,body,sent) VALUES(?,?,?,?,?)',(mid,uid,oid,body,stamp));db.commit()
+  db.execute('UPDATE chat_messages SET read_at=? WHERE src=? AND dst=? AND read_at=0',(stamp,oid,uid));db.commit()
+  rows=db.execute('SELECT id,src,body,sent FROM chat_messages WHERE (src=? AND dst=?) OR (src=? AND dst=?) ORDER BY sent DESC,id DESC LIMIT 100',(uid,oid,oid,uid)).fetchall()
+  return result({'messages':[{'id':r['id'],'mine':r['src']==uid,'body':r['body'],'sent':r['sent']} for r in reversed(rows)]})
  if action=='rooms' and method=='GET':
   rooms=req.app['rooms']; presets=[]
   for i,code in enumerate(req.app['presets'],1):

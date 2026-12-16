@@ -10,7 +10,7 @@
   if(gesture&&!document.fullscreenElement&&document.documentElement.requestFullscreen){try{await document.documentElement.requestFullscreen({navigationUI:'hide'});ownFull=true;}catch{}}
   if(screen.orientation?.lock){try{await screen.orientation.lock('landscape');locked=true;}catch{}}
  }finally{requesting=false;if(game.classList.contains('hidden')&&!netDialog.open&&!teamDialog.open&&!avatarDialog.open)release();}}
- function release(){if(locked){try{screen.orientation?.unlock?.();}catch{}locked=false;}if(ownFull){ownFull=false;if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}}
+ function release(){if(locked){try{screen.orientation?.unlock?.();}catch{}locked=false;}if(ownFull){ownFull=false;}}
  function sync(){const active=!game.classList.contains('hidden');document.body.classList.toggle('mobile-combat',active&&mobile());game.classList.toggle('mobile-local',mode==='local');if(active){if(mobile()&&innerHeight>innerWidth)landscape(false);}else if(!netStarted&&!teamActive&&!netDialog.open&&!teamDialog.open){release();}}
  rotate.onclick=()=>landscape(true);
  // Request fullscreen on a genuine gesture, including the online Ready action.

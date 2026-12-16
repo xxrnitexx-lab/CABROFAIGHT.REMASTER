@@ -1,0 +1,2 @@
+CABROFAIGHT V9.3.7 — CHRISTMAS / PLAY NOW
+Fondo original animado; M4 y volumen conservados. Mandos detectados mediante Gamepad API sin calibración para Xbox estándar; los genéricos pueden necesitar ajuste si el navegador no normaliza el dispositivo. A confirma, stick/cruceta navega, B retrocede en selección y diálogos. La pantalla completa se solicita al cargar, en la primera interacción y al entrar a combate; el navegador puede bloquearla. En Xbox Edge, si el mando mueve el cursor del navegador, activar controles de juego desde el menú de Edge. No se modifica Neon.

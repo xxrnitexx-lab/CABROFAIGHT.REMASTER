@@ -1,0 +1,9 @@
+CABROFAIGHT 9.3.6 — CONSOLE / NAVIDAD / CHAT
+Instalar sobre V9.3.5 o extraer el ZIP completo. Conservar .git y DATABASE_URL en Render. Subir los cambios con GitHub Desktop y desplegar el mismo servicio.
+
+Audio: M3 (My Ordinary Life, archivo proporcionado) 35% en historia; capítulos 5 y 7 utilizan Carol of the Bells (archivo proporcionado, empieza desde 00:13, 50%) durante el capítulo, se resincroniza con transformación/Pitágoras; explosión en la onda. M4 (No Surprises, archivo proporcionado) 50% ajustable en modo Navidad. La historia tiene prioridad sobre Navidad. Ninguna de M1/M2 en historia/Navidad. La música se activa tras interacción según navegador.
+Modo Navidad: escenario navideño original del juego como sustituto del GIF blob inaccesible; nieve y bordes animados. Para usar el GIF exacto hace falta su archivo descargado. Revisar permisos de las grabaciones antes de distribuir públicamente.
+Mandos: detección Gamepad API, probador gráfico, botones/ejes reasignables por dispositivo, técnicas directas opcionales. CABROCAR conserva su configuración propia. Pantalla completa en el primer gesto y al entrar al combate cuando el navegador lo permita. Xbox real y mandos físicos no verificados.
+Chat: mensajes privados persistentes entre amigos, máximo 500 caracteres, bloqueo y límite de frecuencia. Nueva tabla e índice creados automáticamente con la conexión existente. Invitaciones globales con aceptar/rechazar/chatear; se confirma abandonar la pelea o guardar el personaje antes de entrar.
+Animación: corregidas texturas del torso/pelvis de Ángel y Carrasquilla y se evita la duplicación de siluetas en sus ataques. Oya conserva textura de extremidades y usa textura sin olla únicamente en torso si es válida.
+Pruebas: sintaxis, chat local, cuentas y salas, UI aislada con mando simulado y cambio de música. Falta probar el juego completo en Render, audio en dispositivos reales y visualmente los combates afectados.

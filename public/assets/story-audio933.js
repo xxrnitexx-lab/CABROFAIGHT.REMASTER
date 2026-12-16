@@ -1,31 +1,29 @@
-/* V9.3.3: event-driven soundtrack cues, independent impact effects. */
-(()=>{
-'use strict';
-const music = new Audio('assets/v933/violin.mp3'); // source starts at 00:13
-music.preload='auto'; music.volume=.5;
-const boom = new Audio('assets/v933/explosion.mp3');boom.preload='auto';boom.volume=.92;
-let cue=null, requested=false, attempt=0, lastUltimate=null, waveScene=null;
-const originalMusic=startMusic;
-function silenceBackground(){song.pause();if(musicBus)musicBus.gain.value=0;}
-function allowed(){return musicEnabled&&!muted&&!paused;}
-function sync(force=false){if(!cue)return;silenceBackground();music.volume=.5;if(!allowed()){music.pause();requested=false;return;}if(music.paused&&(!requested||force)&&!music.ended){requested=true;let serial=++attempt;music.play().catch(()=>{if(serial===attempt)requested=false;});}}
-function begin(kind,offset=0){cue=kind;requested=false;attempt++;music.pause();try{music.currentTime=offset;}catch{}sync(true);}
-function stop(){if(!cue)return;cue=null;requested=false;attempt++;music.pause();try{music.currentTime=0;}catch{}if(musicEnabled&&!muted)originalMusic();}
-function isCofy(){return mode==='story'&&storyRun?.chapter===6&&phase==='storyscene'&&['pythagoras','mathportal','arrival','wave'].includes(storyScene?.event);}
-function isSimio(){return mode==='story'&&storyRun?.chapter===4&&((phase==='storyscene'&&['transform','faceoff'].includes(storyScene?.event)&&storyScene?.actors?.some(f=>f.gorilla))||(['intro','fight'].includes(phase)&&p1?.gorilla));}
+/* V9.3.6: one music bus per context. Story overrides holiday mode. */
+(()=>{'use strict';
+const violin=new Audio('assets/v933/violin.mp3'), epic=new Audio('assets/v936/m3.mp3'), xmas=new Audio('assets/v936/m4.mp3'),boom=new Audio('assets/v933/explosion.mp3');
+for(const a of [violin,epic,xmas]){a.loop=true;a.preload='metadata';}boom.volume=.92;
+let active=null, context='', waveScene=null, lastCue=null, lastBase=track.value, unlocked=false, volume=50;
+try{volume=Math.min(100,Math.max(0,Number(localStorage.getItem('cf936-xmas-volume')??50)));}catch{}
+window.cf936Volume=()=>volume;window.cf936SetVolume=v=>{volume=Math.min(100,Math.max(0,+v||0));try{localStorage.setItem('cf936-xmas-volume',volume);}catch{}xmas.volume=volume/100;};
+const original=startMusic;
+function stopCustom(){for(const a of [violin,epic,xmas])a.pause();active=null;}
+function storyActive(){return mode==='story'&&!!storyRun;}
+function wanted(){return storyActive()?([4,6].includes(storyRun.chapter)?'violin':'story'):document.body.classList.contains('cf936-christmas')?'christmas':'normal';}
+function lockTrack(k){if(k==='normal'){if(track.disabled){track.disabled=false;track.value=lastBase;}return;}if(!track.disabled)lastBase=track.value;track.disabled=true;track.value=k==='christmas'?'4':k==='violin'?'5':'3';}
+for(const [v,label] of [['3','CABROFAIGHT M3 · HISTORIA'],['4','CABROFAIGHT M4 · NAVIDAD'],['5','VIOLÍN · CAPÍTULOS 5 Y 7']]){const o=new Option(label,v);o.disabled=true;track.add(o);}
+function silence(){song.pause();if(musicBus)musicBus.gain.value=0;}
+function sync(force=false){const k=wanted(),changed=k!==context;lockTrack(k);if(changed){stopCustom();context=k;lastCue=null;if(k==='normal'){if(musicEnabled&&!muted&&unlocked)original();return;}}if(k==='normal')return;silence();const a=k==='story'?epic:k==='christmas'?xmas:violin;if(active!==a){active=a;try{a.currentTime=0;}catch{}}a.volume=k==='story'?.35:k==='christmas'?volume/100:.5;if(!musicEnabled||muted||paused){a.pause();return;}if((force||changed||a.paused)&&unlocked&&!a._pending){a._pending=true;a.play().catch(()=>{}).finally(()=>{a._pending=false;});}}
+function cue(offset){if(wanted()!=='violin')return;sync();try{violin.currentTime=offset;}catch{}sync(true);}
 function explode(){if(muted)return;boom.pause();boom.currentTime=0;boom.volume=.92;boom.play().catch(()=>{});}
-startMusic=function(...args){if(cue){sync(true);return;}return originalMusic(...args);};
-const apply=storyApplyLine;storyApplyLine=function(...args){const result=apply(...args);waveScene=null;if(isCofy()){if(cue!=='cofy'||storyScene.event==='pythagoras'){const offsets={pythagoras:0,mathportal:5,arrival:9.8,wave:15.3};begin('cofy',offsets[storyScene.event]);}}else if(isSimio()){if((cue!=='simio'&&cue!=='simio-ulti')||storyScene.event==='transform')begin('simio',storyScene.event==='faceoff'?4.5:0);}else stop();return result;};
-const animate=storyAnimateScene;storyAnimateScene=function(dt){const s=storyScene, before=s?.t||0;const result=animate(dt);if(s?.event==='wave'&&before<1.85&&s.t>=1.85&&waveScene!==s){waveScene=s;explode();}return result;};
-const oldAttack=attack;attack=function(f,o,k,...args){const result=oldAttack(f,o,k,...args);if(result&&mode==='story'&&storyRun?.chapter===4&&f===p1&&f.gorilla&&k==='ulti'&&f.attack!==lastUltimate){lastUltimate=f.attack;begin('simio-ulti',15);}// source 00:28, accent near landing
-return result;};
-const oldPause=storyPause;storyPause=function(...args){const result=oldPause(...args);if(cue)sync(true);if(paused)boom.pause();return result;};
-const oldExit=storyOnExit;storyOnExit=function(...args){stop();boom.pause();lastUltimate=null;return oldExit(...args);};
-const enter=storyEnter;storyEnter=function(...args){const result=enter(...args);if(isCofy()||isSimio()){if(!cue&&isSimio())begin('simio',4.5);}else stop();return result;};
-for(const id of ['music','sound'])$(id).addEventListener('click',()=>{if(cue)sync(true);if(muted)boom.pause();});
-track.addEventListener('change',()=>{if(cue)sync(true);});
-for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{if(cue&&allowed()&&music.paused)sync(true);},{passive:true});
-music.addEventListener('ended',stop);
-// Stop on victory/defeat, including a skipped or restarted scene. Also catches gamepad pause.
-setInterval(()=>{if(!cue)return;if(cue==='cofy'?!isCofy():!isSimio()){stop();return;}if(!allowed()){music.pause();requested=false;}else{silenceBackground();if(music.paused&&!requested)sync();}},150);
+startMusic=function(...args){unlocked=true;if(wanted()==='normal'){if(context!=='normal')sync();return original(...args);}sync(true);};
+const apply=storyApplyLine;storyApplyLine=function(...args){let r=apply(...args);sync();let e=storyScene?.event;if(storyActive()&&((storyRun.chapter===6&&e==='pythagoras')||(storyRun.chapter===4&&e==='transform'))&&lastCue!==storyScene){lastCue=storyScene;cue(0);}return r;};
+const animate=storyAnimateScene;storyAnimateScene=function(dt){let s=storyScene,before=s?.t||0,r=animate(dt);if(s?.event==='wave'&&before<1.85&&s.t>=1.85&&waveScene!==s){waveScene=s;explode();}return r;};
+const enter=storyEnter;storyEnter=function(...args){let r=enter(...args);sync(true);return r;};
+const oldExit=storyOnExit;storyOnExit=function(...args){stopCustom();boom.pause();let r=oldExit(...args);sync();return r;};
+const oldPause=storyPause;storyPause=function(...args){let r=oldPause(...args);sync(true);if(paused)boom.pause();return r;};
+// Remove legacy M1/M2 handlers while the soundtrack is locked. The existing toggle buttons keep their settings.
+const oldChange=track.onchange;track.onchange=function(e){if(wanted()==='normal'&&['0','1','2'].includes(track.value)){oldChange.call(this,e);}else sync(true);};
+for(const id of ['music','sound'])$(id).addEventListener('click',()=>sync(true));
+for(const e of ['pointerdown','keydown'])document.addEventListener(e,()=>{unlocked=true;sync(true);},{passive:true});
+setInterval(()=>sync(),150);window.cf936SyncAudio=()=>sync(true);
 })();
