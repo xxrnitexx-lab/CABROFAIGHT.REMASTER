@@ -1,0 +1,15 @@
+CABROFAIGHT V10.0 BETA — NEXT GENERATION
+Base: V9.3.7, conserva el proyecto Render y DATABASE_URL.
+
+NOVEDADES
+- FACE SCAN: importación/arrastre de JPG, PNG o WEBP (máximo 12 MB), encuadre asistido por detector del navegador cuando está disponible, alternativa heurística local, recorte editable y sprite de 40 x 48 con hasta 15 colores, guardado por cuenta. La foto original no se sube. El dibujo aprobado se comparte con otros jugadores al usar el luchador online. Usar fotos propias o autorizadas. No es un escaneo biométrico ni garantiza reproducción idéntica o el mismo acabado de un artista de pixel art. Modificar los rasgos manuales vuelve al rostro manual.
+- CONTROLLER STUDIO: cursor interno en menús, A confirmar/B volver, stick izquierdo y derecho para movimiento/desplazamiento; asignaciones por mando; ULTI necesita dos botones distintos. Los navegadores pueden exigir pulsar un botón y/o interacción física para activar el mando o la pantalla completa.
+- CABROCAR: nuevo render 2D con profundidad simulada, pilotos, guantes, efectos, clasificación; carrera offline rápida, Gran Premio, contrarreloj y entrenamiento; seis familias de circuitos; CPU con 4 dificultades. El online conserva el protocolo y motor del servidor, con nueva presentación y selección de piloto. No se registran resultados offline como competitivos online.
+
+PRUEBAS
+- Motor offline con 8 corredores: 4 dificultades, finalización y orden de posiciones. Un jugador inactivo pierde.
+- Pruebas de servidor local: carrera online simulada, persistencia de sprites faciales y selección de sala con dos cuentas, validación de parámetros.
+- Interfaz Chromium aislada con recursos locales y cuentas/mando simulados. Las grabaciones usan capturas consecutivas; el tramo intermedio de la carrera fue acelerado por el simulador. No se ha probado una Xbox física, partida online completa en Render/Neon ni la totalidad de la campaña. Las físicas de rampas, atajos y circuitos ramificados siguen pendientes. El fondo de carrera tiene perspectiva 2D con variación de curvas y altura visual, no es un circuito 3D.
+
+ACTUALIZAR
+Si se desea probar, extraer sobre el repositorio existente conservando .git. Commit y Push origin; desplegar el servicio existente de Render. No modificar DATABASE_URL. Esta entrega no realiza ningún despliegue.

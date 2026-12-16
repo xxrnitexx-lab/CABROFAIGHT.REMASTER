@@ -1,0 +1,6 @@
+CABROFAIGHT V10.1 - RACING FLOW & OUTFIT SCAN
+Completo: extraer dentro del repositorio, conservar .git y DATABASE_URL de Render.
+Parche: requiere V10.0 Beta.
+CABROCAR: cámara con seguimiento, pistas y ruedas animadas, efectos de choques y nitro, podio de pie.
+Outfit Scan: recorte local por prenda, paleta reducida y guardado de texturas validadas. El usuario elige el tipo de prenda y ajusta el recorte; no es segmentación automática. No almacena la foto original.
+Pruebas: simulación CPU y persistencia de dos cuentas tras reinicio local, transferencia online de las texturas, captura aislada de Chromium. Sin prueba física de Xbox ni despliegue real.

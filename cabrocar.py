@@ -2,10 +2,10 @@
 import asyncio, math, random, secrets, time, json, re
 from aiohttp import web
 from accounts import getuser, blocked, db
-from avatars import get_avatar
+from avatars import get_avatar, FIGHTERS
 ROOMS={}; DT=1/30; TRACKS=[('NEON CITY 2000',6000),('DESERT OVERDRIVE',8000),('FROZEN HIGHWAY',7000),('GALACTIC RUSH',5000),('SUNSET COAST',9000),('CABRO ARCADE WORLD',6000)]
 CARS=[(78,16,1.0,1.0),(70,18,1.35,.95),(73,13,.83,1.4),(82,21,.88,.80)]
-POWERS=['NITRO X','CABROBOMB','MISIL','ESCUDO','FREEZE','ACEITE TÓXICO','PULSO MAGNÉTICO','REPARACIÓN','FANTASMA','EMP','SUPER NITRO','CAJA MISTERIOSA']
+POWERS=['NITRO X','CABROBOMB','MISIL','ESCUDO','FREEZE','ACEITE TÓXICO','PULSO MAGNÉTICO','REPARACIÓN','FANTASMA','EMP','SUPER NITRO','NITRO TRIPLE','CAJA MISTERIOSA']
 EVENTS=['TORMENTA','APAGÓN','OBSTÁCULOS','LLUVIA DE CABROBOX','SUPER VELOCIDAD','CORTE DE CARRIL']
 MODES=['classic','chaos','team','elimination','prix']; POINTS=[15,12,10,8,6,4,2,1]
 db.executescript('CREATE TABLE IF NOT EXISTS car_profiles(uid TEXT PRIMARY KEY, car INTEGER, color TEXT, wins INTEGER DEFAULT 0, races INTEGER DEFAULT 0, points INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS car_results(match TEXT, uid TEXT, place INTEGER, points INTEGER, PRIMARY KEY(match,uid));');db.commit()
@@ -21,7 +21,7 @@ async def cast(r,d):await asyncio.gather(*(send(p['ws'],d) for p in list(r['play
 def garage(uid):
  row=db.execute('SELECT * FROM car_profiles WHERE uid=?',(uid,)).fetchone();return dict(row) if row else {'car':0,'color':'#28e6ff','wins':0,'races':0,'points':0}
 def lobby(r):
- return {'type':'lobby','code':r['code'],'host':r['host'],'mode':r['mode'],'laps':r['laps'],'capacity':r['capacity'],'players':[{'id':p['id'],'name':p['name'],'car':p['car'],'color':p['color'],'ready':p['ready'],'vote':p['vote'],'avatar':p.get('avatar')} for p in r['players'].values()]}
+ return {'type':'lobby','code':r['code'],'host':r['host'],'mode':r['mode'],'laps':r['laps'],'capacity':r['capacity'],'players':[{'id':p['id'],'name':p['name'],'car':p['car'],'color':p['color'],'ready':p['ready'],'vote':p['vote'],'avatar':p.get('avatar'),'pilot':p.get('pilot','matteo')} for p in r['players'].values()]}
 def listings(uid):return [{'code':r['code'],'count':len(r['players']),'capacity':r['capacity'],'mode':r['mode']} for r in ROOMS.values() if r['public'] and r['state']=='lobby' and len(r['players'])<r['capacity'] and not any(blocked(uid,p) for p in r['players'])]
 def start(r):
  votes=[p['vote'] for p in r['players'].values()];r['track']=random.choice([t for t in range(6) if votes.count(t)==max(map(votes.count,range(6)))]) if not r.get('series') else (r['lasttrack']+1)%6;r['lasttrack']=r['track'];r['seed']=secrets.randbelow(100000);r['rng']=random.Random(r['seed']);r['length']=TRACKS[r['track']][1];r['state']='race';r['match']=secrets.token_hex(12);r['t']=-3.;r['event']='';r['eventat']=18.;r['nextelim']=45.;r['first']=None;r['finishers']=[];r['hazards']=[];r['boxes']=[{'z':z,'x':x,'cd':0} for z in range(160,r['length']-50,210) for x in (-.62,0,.62)];r['oil']=[]
@@ -34,7 +34,10 @@ def damage(p,n,t):
 def use(r,p):
  t=r['t'];item=p['item'];p['item']='';rng=r['rng'];others=[q for q in r['players'].values() if q is not p and not q['dnf'] and q['finish'] is None and (p['team']==-1 or q['team']!=p['team'])];near=sorted(others,key=lambda q:abs(q['z']-p['z']));p['msg']=item
  if item=='CAJA MISTERIOSA':p['item']=rng.choice(POWERS[:-1]);return
- if item in ('NITRO X','SUPER NITRO'):p['boost']=t+(4 if item=='NITRO X' else 5)
+ if item=='NITRO TRIPLE':
+  p['triples']=(p.get('triples',0) or 3)-1;p['boost']=t+1.9
+  if p['triples']:p['item']=item
+ elif item in ('NITRO X','SUPER NITRO'):p['boost']=t+(4 if item=='NITRO X' else 5)
  elif item=='ESCUDO':p['shield']=t+5
  elif item=='FANTASMA':p['ghost']=t+5
  elif item=='REPARACIÓN':p['hp']=min(100,p['hp']+45)
@@ -79,7 +82,7 @@ def tick(r):
   old=p['z'];p['z']=clamp(old+p['v']*DT,0,L*r['laps']);pos=p['z']%L;p['checkpoint']=max(p['checkpoint'],int(p['z']//(L/8)))
   for box in r['boxes']:
    if not p['item'] and box['cd']<=t and abs(pos-box['z'])<7 and abs(p['x']-box['x'])<.24:
-    p['item']=rng.choice(POWERS);box['cd']=t+(4 if r['mode']=='chaos' or active=='LLUVIA DE CABROBOX' else 8);break
+    rank=sum(q['z']>p['z'] for q in ps);p['item']=rng.choice(POWERS+(['NITRO TRIPLE','SUPER NITRO'] if rank>=3 else []));box['cd']=t+(4 if r['mode']=='chaos' or active=='LLUVIA DE CABROBOX' else 8);break
   if p['fire'] and p['item']:use(r,p)
   p['fire']=False
   for o in r['oil']:
@@ -109,7 +112,7 @@ def tick(r):
   db.commit();r['result']=result;r['series']+=1
 
 def snapshot(r):
- return {'type':'snapshot','code':r['code'],'track':r['track'],'length':r['length'],'laps':r['laps'],'seed':r['seed'],'t':round(r['t'],3),'mode':r['mode'],'event':r['event'],'eventstart':r.get('eventstart',0),'nextelim':r['nextelim'],'players':[{k:p[k] for k in ['id','name','car','color','z','x','v','hp','turbo','item','boost','shield','slow','penalty','finish','dnf','team','seq','msg']} for p in r['players'].values()],'boxes':[b for b in r['boxes'] if b['cd']<=r['t']],'oil':r['oil']}
+ return {'type':'snapshot','code':r['code'],'track':r['track'],'length':r['length'],'laps':r['laps'],'seed':r['seed'],'t':round(r['t'],3),'mode':r['mode'],'event':r['event'],'eventstart':r.get('eventstart',0),'nextelim':r['nextelim'],'players':[{**{k:p[k] for k in ['id','name','car','color','z','x','v','hp','turbo','item','boost','shield','slow','penalty','finish','dnf','team','seq','msg']},'pilot':p.get('pilot','matteo'),'avatar':p.get('avatar') if p.get('pilot')=='custom' else None,'impact':p.get('immunity',0)-.75} for p in r['players'].values()],'boxes':[b for b in r['boxes'] if b['cd']<=r['t']],'oil':r['oil']}
 async def loop(app):
  while True:
   await asyncio.sleep(DT)
@@ -146,7 +149,7 @@ async def handler(request):
     old=candidate['players'].get(uid)
     if old and old['ws'] is None and candidate['state']=='race' and now-old.get('gone',0)<30:old['ws']=ws;r=candidate;await send(ws,snapshot(r));continue
     if candidate['state']!='lobby' or old or len(candidate['players'])>=candidate['capacity'] or any(blocked(uid,other) for other in candidate['players']):await send(ws,{'type':'error','message':'Sala no disponible'});continue
-    r=candidate;g=garage(uid);r['players'][uid]={'id':uid,'name':u['name'],'ws':ws,'car':g['car'],'color':g['color'],'ready':False,'vote':0,'avatar':get_avatar(uid)};await cast(r,lobby(r));continue
+    r=candidate;g=garage(uid);r['players'][uid]={'id':uid,'name':u['name'],'ws':ws,'car':g['car'],'color':g['color'],'ready':False,'vote':0,'avatar':get_avatar(uid),'pilot':'matteo'};await cast(r,lobby(r));continue
    if r is None:continue
    p=r['players'][uid]
    if t=='leave':break
@@ -155,7 +158,7 @@ async def handler(request):
      m=d.get('mode');cap=int(clamp(number(d.get('capacity'),8),2,8));r['mode']=m if m in MODES else 'classic';r['capacity']=max(len(r['players']),cap);r['laps']=int(clamp(number(d.get('laps'),1),1,5));
      for q in r['players'].values():q['ready']=False
     elif t=='garage':
-     p['car']=int(clamp(number(d.get('car')),0,3));color=d.get('color');p['color']=color if isinstance(color,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',color) else '#28e6ff';p['vote']=int(clamp(number(d.get('vote')),0,5));p['ready']=False;db.execute('INSERT INTO car_profiles(uid,car,color) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET car=excluded.car,color=excluded.color',(uid,p['car'],p['color']));db.commit()
+     p['car']=int(clamp(number(d.get('car')),0,3));color=d.get('color');p['color']=color if isinstance(color,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',color) else '#28e6ff';pilot=d.get('pilot');p['pilot']=pilot if pilot in FIGHTERS or pilot=='custom' and p.get('avatar') else 'matteo';p['vote']=int(clamp(number(d.get('vote')),0,5));p['ready']=False;db.execute('INSERT INTO car_profiles(uid,car,color) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET car=excluded.car,color=excluded.color',(uid,p['car'],p['color']));db.commit()
     elif t=='ready':p['ready']=bool(d.get('ready',True))
     elif t=='start' and uid==r['host']:
      n=len(r['players']);valid=n>=2 and all(q['ready'] for q in r['players'].values()) and (r['mode']!='team' or n in (4,6,8));
