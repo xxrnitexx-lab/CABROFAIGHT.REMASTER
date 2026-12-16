@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS invites(id TEXT PRIMARY KEY, src TEXT, dst TEXT, code
 # Private messages: friends only, bounded message size, durable storage.
 db.execute("CREATE TABLE IF NOT EXISTS chat_messages(id TEXT PRIMARY KEY, src TEXT NOT NULL REFERENCES users(id), dst TEXT NOT NULL REFERENCES users(id), body TEXT NOT NULL, sent BIGINT NOT NULL, read_at BIGINT DEFAULT 0)")
 db.execute("CREATE INDEX IF NOT EXISTS chat_messages_pair ON chat_messages(src,dst,sent)");db.commit()
-from avatars import get_avatar, save_avatar
+from avatars import get_avatar, save_avatar, library
 TTL=60*60*24*180; attempts={}; COOKIE='cabro_session'
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def password(s):
@@ -67,6 +67,9 @@ async def api(req):
  if action=='avatar' and method=='GET':return result({'avatar':get_avatar(uid)})
  if action=='avatar' and method=='POST':
   try:return result({'avatar':save_avatar(uid,d.get('avatar'))})
+  except ValueError as e:return err(str(e))
+ if action=='library':
+  try:return result(library(uid,'list' if method=='GET' else d.get('action'),d))
   except ValueError as e:return err(str(e))
  if action=='logout' and method=='POST':
   db.execute('DELETE FROM sessions WHERE token=?',(digest(req.cookies.get(COOKIE,'')),));db.commit();r=result({'ok':True});r.del_cookie(COOKIE,path='/');return r
