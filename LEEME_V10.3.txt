@@ -1,0 +1,6 @@
+CABROFAIGHT V10.3 — SMART SCAN
+Parche sobre V10.2: reemplazar los archivos conservando rutas.
+AUTO Cabeza, Cabello y Rostro: detección facial nativa si el navegador la ofrece; en otros navegadores selección aproximada de retrato frontal centrado con separación por color. Ajustar encuadre y tolerancia antes de detectar. No es segmentación IA universal.
+Rellenar zona: seleccionar un hueco cerrado con un toque. Quitar zona: eliminar una región conectada. Borrador y pincel existentes; rellenar huecos, expandir, reducir, invertir y deshacer.
+La cabeza completa se aplica a la capa Rostro. Si existe una capa Cabello anterior, puede ser necesario quitarla. Generar pixel art y guardar como antes.
+Pruebas: sintaxis JS y operaciones de máscara con datos sintéticos. No probado en Render ni Xbox.
